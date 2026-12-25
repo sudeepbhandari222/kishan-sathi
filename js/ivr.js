@@ -168,8 +168,8 @@
       return;
     }
 
-    // Play static prerecorded clip ONLY when available and prompt is NOT purely dynamic
-    if (prompt.clip && STATIC_CLIPS[prompt.clip] && typeof Audio !== 'undefined') {
+    // Play static prerecorded clip ONLY when bundled (DATA.HAS_AUDIO_CLIPS === true) and prompt is NOT purely dynamic
+    if (DATA.HAS_AUDIO_CLIPS && prompt.clip && STATIC_CLIPS[prompt.clip] && typeof Audio !== 'undefined') {
       var src = STATIC_CLIPS[prompt.clip];
       try {
         var audio = new Audio(src);
@@ -201,7 +201,7 @@
     } else if (prompt.dynamic) {
       session.audioStatus = 'Dynamic values shown accurately in transcript (never faked with static audio).';
     } else {
-      session.audioStatus = 'Transcript active (add MP3s in assets/audio/ for voice).';
+      session.audioStatus = 'Transcript active (add MP3s in assets/audio/ and set HAS_AUDIO_CLIPS: true).';
     }
   }
 

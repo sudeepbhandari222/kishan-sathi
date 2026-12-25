@@ -4,9 +4,11 @@ This folder is ready for original team-recorded Nepali voice prompts (MP3 or WAV
 No external audio APIs or remote files are used.
 
 The IVR simulator (`js/ivr.js`) works completely offline using readable Nepali +
-English transcripts even when these files are absent. When you add recordings
-using the exact filenames below, the simulator automatically plays them after a
-user starts a simulated call and cancels previous audio on state changes.
+English transcripts even when these files are absent. After you add recordings
+using the exact filenames below, open `js/data.js` and change
+`HAS_AUDIO_CLIPS = false` to `HAS_AUDIO_CLIPS = true`. The simulator will then
+automatically play them after a user starts a simulated call and cancel previous
+audio on state changes (avoiding unnecessary 404 console errors when clips are absent).
 
 ## Suggested Static Prompt Filenames
 

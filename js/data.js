@@ -14,6 +14,8 @@
   var STORAGE_KEY = 'kishansathi-demo-v1';
   var UPDATE_EVENT = 'kishansathi:updated';
   var SHORT_CODE = '55555'; // Fictional IVR simulator short code — NOT operational
+  // Flip to true after placing recorded MP3 files inside assets/audio/
+  var HAS_AUDIO_CLIPS = false;
 
   // Helper to produce YYYY-MM-DD strings relative to today (local browser date)
   function daysAgoIso(daysAgo) {
@@ -402,6 +404,7 @@
     STORAGE_KEY: STORAGE_KEY,
     UPDATE_EVENT: UPDATE_EVENT,
     SHORT_CODE: SHORT_CODE,
+    HAS_AUDIO_CLIPS: HAS_AUDIO_CLIPS,
     CROPS: CROPS,
     MARKETS: MARKETS,
     LOCALITIES: LOCALITIES,

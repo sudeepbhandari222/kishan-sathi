@@ -15,14 +15,19 @@
     var history = seriesInfo.history;
     if (history.length === 0) return;
 
+    // Clear inline width first so shrinking viewports never lock the parent grid width
+    canvas.style.width = '100%';
+    canvas.style.height = 'auto';
+
     var parent = canvas.parentElement;
-    var cssWidth = parent ? Math.max(260, parent.clientWidth) : 640;
+    var parentWidth = parent ? parent.getBoundingClientRect().width : 640;
+    var cssWidth = Math.max(220, Math.floor(parentWidth || 640));
     var cssHeight = cssWidth < 460 ? 220 : 268;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = Math.round(cssWidth * dpr);
     canvas.height = Math.round(cssHeight * dpr);
-    canvas.style.width = cssWidth + 'px';
+    canvas.style.width = '100%';
     canvas.style.height = cssHeight + 'px';
 
     var ctx = canvas.getContext('2d');

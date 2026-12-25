@@ -91,7 +91,7 @@ Open **`js/data.js`** to edit:
 
 ## 6. Optional Nepali Voice Recordings (`assets/audio/`)
 
-The IVR simulator works completely offline with readable **Nepali + English** transcripts even with no audio files. To add real team-recorded Nepali voice prompts, drop small MP3 files into `assets/audio/` using the filenames listed in `assets/audio/README.txt` (`welcome.mp3`, `crop_select.mp3`, `enter_qty.mp3`, `enter_price.mp3`, `review_prompt.mp3`, `success.mp3`, `supply_category.mp3`, `assistance.mp3`, `unverified.mp3`).
+The IVR simulator works completely offline with readable **Nepali + English** transcripts even with no audio files. To add real team-recorded Nepali voice prompts, drop small MP3 files into `assets/audio/` using the filenames listed in `assets/audio/README.txt` (`welcome.mp3`, `crop_select.mp3`, `enter_qty.mp3`, `enter_price.mp3`, `review_prompt.mp3`, `success.mp3`, `supply_category.mp3`, `assistance.mp3`, `unverified.mp3`), then set `HAS_AUDIO_CLIPS = true` in `js/data.js`.
 
 Dynamic price readouts and review summaries are **never** faked with mismatched static audio — they always render accurately in the transcript, with an optional toggle for experimental Browser Speech Synthesis.
 

@@ -457,6 +457,11 @@ p {
 }
 
 /* ---------- Views & Sections ---------- */
+/* Respect hidden attribute even on flex/grid containers */
+[hidden] {
+  display: none !important;
+}
+
 .app-view[hidden] {
   display: none !important;
 }
@@ -1092,6 +1097,15 @@ p {
   margin: 0;
   max-width: 64ch;
 }
+.page-banner-forest .page-subtitle,
+.page-banner-soil .page-subtitle,
+.page-subtitle.text-light-muted {
+  color: rgba(250, 248, 240, 0.9);
+}
+.page-banner-forest .page-subtitle strong,
+.page-banner-soil .page-subtitle strong {
+  color: var(--gold-pale);
+}
 .page-banner-actions {
   display: flex;
   align-items: center;
@@ -1362,18 +1376,30 @@ p {
   gap: 20px;
   align-items: start;
 }
+.price-detail-grid > *,
+.chart-panel,
+.table-panel,
+.panel {
+  min-width: 0;
+}
 .chart-wrap {
   width: 100%;
-  min-height: 240px;
+  min-height: 220px;
   position: relative;
+  overflow: hidden;
 }
 .chart-wrap canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .table-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .data-table {
   width: 100%;
