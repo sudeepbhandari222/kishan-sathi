@@ -40,14 +40,21 @@
     return parts.length > 0 ? '/' + parts.join('/') + '/' : '/';
   }
 
-  var BASE_PATH = computeBasePath();
+  // Only use History API path URLs on http/https (avoids SecurityError when opened directly via file://)
+  var CAN_USE_HISTORY =
+    (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+    !!(window.history && window.history.pushState);
+
+  var BASE_PATH = CAN_USE_HISTORY ? computeBasePath() : './';
 
   function getViewUrl(view) {
+    if (!CAN_USE_HISTORY) return './';
     if (!view || view === 'home') return BASE_PATH;
     return BASE_PATH + view;
   }
 
   function extractViewFromPath(pathname) {
+    if (!CAN_USE_HISTORY) return 'home';
     var clean = String(pathname || '/').replace(/\/index\.html$/i, '');
     if (clean.indexOf(BASE_PATH) === 0) {
       clean = clean.slice(BASE_PATH.length);
@@ -59,6 +66,7 @@
   }
 
   function normalizeNavLinks() {
+    if (!CAN_USE_HISTORY) return;
     document.querySelectorAll('a[data-nav]').forEach(function (link) {
       link.setAttribute('href', getViewUrl(link.getAttribute('data-nav')));
     });
@@ -123,10 +131,10 @@
       }
     } catch (e) { /* ignore storage errors */ }
 
-    // Gracefully upgrade legacy #view bookmarks to clean path URLs
+    // Gracefully upgrade legacy #view bookmarks to clean path URLs (only on http/https)
     var legacyHash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
     if (legacyHash && VALID_VIEWS.indexOf(legacyHash) !== -1) {
-      return { view: legacyHash, migrateUrl: true };
+      return { view: legacyHash, migrateUrl: CAN_USE_HISTORY };
     }
 
     return { view: extractViewFromPath(window.location.pathname), migrateUrl: false };
@@ -144,12 +152,16 @@
     uiState.view = view;
     var targetUrl = getViewUrl(view);
 
-    if (!opts.skipHistory && window.history && window.history.pushState) {
-      var currentPath = window.location.pathname;
-      if (opts.replace) {
-        window.history.replaceState({ view: view }, '', targetUrl);
-      } else if (currentPath !== targetUrl || window.location.hash) {
-        window.history.pushState({ view: view }, '', targetUrl);
+    if (!opts.skipHistory && CAN_USE_HISTORY) {
+      try {
+        var currentPath = window.location.pathname;
+        if (opts.replace) {
+          window.history.replaceState({ view: view }, '', targetUrl);
+        } else if (currentPath !== targetUrl || window.location.hash) {
+          window.history.pushState({ view: view }, '', targetUrl);
+        }
+      } catch (e) {
+        // Ignore History API errors on restricted origins so navigation still works
       }
     }
 
@@ -1361,13 +1373,15 @@
       });
     }
 
-    // Browser Back / Forward navigation (clean History API)
-    window.addEventListener('popstate', function () {
-      var target = extractViewFromPath(window.location.pathname);
-      if (target !== uiState.view) {
-        navigateTo(target, { skipHistory: true });
-      }
-    });
+    // Browser Back / Forward navigation (clean History API on http/https)
+    if (CAN_USE_HISTORY) {
+      window.addEventListener('popstate', function () {
+        var target = extractViewFromPath(window.location.pathname);
+        if (target !== uiState.view) {
+          navigateTo(target, { skipHistory: true });
+        }
+      });
+    }
 
     // Responsive chart redraw
     var resizeTimer = null;
