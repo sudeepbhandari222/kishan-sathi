@@ -17,6 +17,53 @@
 
   var VALID_VIEWS = ['home', 'marketplace', 'prices', 'supplies', 'ivr', 'auth', 'dashboard', 'admin'];
 
+  var VIEW_TITLES = {
+    home: 'Kishan Sathi (किसान साथी) — Accessible Agricultural Marketplace Prototype',
+    marketplace: 'Marketplace — Kishan Sathi (किसान साथी)',
+    prices: 'Market Prices — Kishan Sathi (किसान साथी)',
+    supplies: 'Agricultural Supplies — Kishan Sathi (किसान साथी)',
+    ivr: 'Phone Simulator (55555) — Kishan Sathi (किसान साथी)',
+    auth: 'Sign In & Register — Kishan Sathi (किसान साथी)',
+    dashboard: 'Farmer Dashboard — Kishan Sathi (किसान साथी)',
+    admin: 'Officer Demo — Kishan Sathi (किसान साथी)'
+  };
+
+  // Compute site base path once (e.g. '/kishan-sathi/' on GitHub Pages, '/' on localhost)
+  function computeBasePath() {
+    var pathname = window.location.pathname || '/';
+    // Strip trailing index.html or trailing slashes
+    pathname = pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+    var parts = pathname.split('/').filter(Boolean);
+    if (parts.length > 0 && VALID_VIEWS.indexOf(parts[parts.length - 1].toLowerCase()) !== -1) {
+      parts.pop();
+    }
+    return parts.length > 0 ? '/' + parts.join('/') + '/' : '/';
+  }
+
+  var BASE_PATH = computeBasePath();
+
+  function getViewUrl(view) {
+    if (!view || view === 'home') return BASE_PATH;
+    return BASE_PATH + view;
+  }
+
+  function extractViewFromPath(pathname) {
+    var clean = String(pathname || '/').replace(/\/index\.html$/i, '');
+    if (clean.indexOf(BASE_PATH) === 0) {
+      clean = clean.slice(BASE_PATH.length);
+    } else if (clean.indexOf(BASE_PATH.slice(0, -1)) === 0) {
+      clean = clean.slice(BASE_PATH.length - 1);
+    }
+    var segment = clean.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+    return VALID_VIEWS.indexOf(segment) !== -1 ? segment : 'home';
+  }
+
+  function normalizeNavLinks() {
+    document.querySelectorAll('a[data-nav]').forEach(function (link) {
+      link.setAttribute('href', getViewUrl(link.getAttribute('data-nav')));
+    });
+  }
+
   var uiState = {
     view: 'home',
     selectedMarketId: 'butwal',
@@ -64,13 +111,29 @@
     return '<span class="badge badge-web">Web</span>';
   }
 
-  // ---------- Navigation / Routing ----------
-  function parseHashView() {
-    var hash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
-    return VALID_VIEWS.indexOf(hash) !== -1 ? hash : 'home';
+  // ---------- Navigation / Routing (Clean History API URLs — no #) ----------
+  function parseCurrentView() {
+    // Consume any redirect saved by 404.html (GitHub Pages deep link / reload support)
+    try {
+      var saved = window.sessionStorage.getItem('ks_redirect');
+      if (saved) {
+        window.sessionStorage.removeItem('ks_redirect');
+        var savedView = extractViewFromPath(saved.split('?')[0]);
+        return { view: savedView, migrateUrl: true };
+      }
+    } catch (e) { /* ignore storage errors */ }
+
+    // Gracefully upgrade legacy #view bookmarks to clean path URLs
+    var legacyHash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    if (legacyHash && VALID_VIEWS.indexOf(legacyHash) !== -1) {
+      return { view: legacyHash, migrateUrl: true };
+    }
+
+    return { view: extractViewFromPath(window.location.pathname), migrateUrl: false };
   }
 
   function navigateTo(view, options) {
+    var opts = options || {};
     if (VALID_VIEWS.indexOf(view) === -1) view = 'home';
 
     // Redirect dashboard to auth if no farmer is signed in
@@ -79,11 +142,18 @@
     }
 
     uiState.view = view;
-    if (!options || !options.skipHash) {
-      if (window.location.hash !== '#' + view) {
-        window.location.hash = '#' + view;
+    var targetUrl = getViewUrl(view);
+
+    if (!opts.skipHistory && window.history && window.history.pushState) {
+      var currentPath = window.location.pathname;
+      if (opts.replace) {
+        window.history.replaceState({ view: view }, '', targetUrl);
+      } else if (currentPath !== targetUrl || window.location.hash) {
+        window.history.pushState({ view: view }, '', targetUrl);
       }
     }
+
+    document.title = VIEW_TITLES[view] || VIEW_TITLES.home;
 
     document.querySelectorAll('.app-view').forEach(function (sec) {
       sec.hidden = sec.getAttribute('data-view') !== view;
@@ -117,24 +187,24 @@
     pill.classList.remove('is-verified', 'is-pending', 'is-rejected', 'is-admin');
 
     if (session.role === 'admin') {
-      pill.href = '#admin';
+      pill.href = getViewUrl('admin');
       pill.setAttribute('data-nav', 'admin');
       pill.classList.add('is-admin');
       label.textContent = 'Officer Mode';
     } else if (session.role === 'farmer') {
       var farmer = Store.getCurrentFarmer();
       if (farmer) {
-        pill.href = '#dashboard';
+        pill.href = getViewUrl('dashboard');
         pill.setAttribute('data-nav', 'dashboard');
         pill.classList.add('is-' + farmer.status);
         label.textContent = farmer.id + ' • ' + farmer.name.split(' ')[0];
       } else {
-        pill.href = '#auth';
+        pill.href = getViewUrl('auth');
         pill.setAttribute('data-nav', 'auth');
         label.textContent = 'Sign In';
       }
     } else {
-      pill.href = '#auth';
+      pill.href = getViewUrl('auth');
       pill.setAttribute('data-nav', 'auth');
       label.textContent = 'Sign In';
     }
@@ -189,7 +259,7 @@
             '<span class="item-total-label">Est. Asking Value<strong>' + esc(Store.formatNpr(total)) + '</strong></span>' +
             (showInquiryBtn
               ? '<button type="button" class="btn btn-sm btn-outline" data-inquiry-id="' + esc(listing.id) + '">Inquire</button>'
-              : '<a href="#marketplace" class="btn btn-sm btn-outline" data-nav="marketplace">Details</a>') +
+              : '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-outline" data-nav="marketplace">Details</a>') +
           '</div>' +
         '</div>' +
       '</article>'
@@ -278,7 +348,7 @@
       gate.innerHTML =
         '<div class="notice-bar" style="margin-bottom:0;">' +
           '<strong>Sign in required:</strong> Sign in with a verified demo farmer account (such as <code>KS-0001</code>) to publish a produce listing. ' +
-          '<a href="#auth" data-nav="auth"><strong>Go to Sign In →</strong></a>' +
+          '<a href="' + esc(getViewUrl('auth')) + '" data-nav="auth"><strong>Go to Sign In →</strong></a>' +
         '</div>';
       return;
     }
@@ -470,7 +540,7 @@
     var gate = document.getElementById('supply-gate-notice');
     if (gate) {
       if (!farmer) {
-        gate.innerHTML = '<div class="notice-bar">Sign in with a verified demo farmer (e.g. <code>KS-0001</code>) to submit a simulated supply request. <a href="#auth" data-nav="auth"><strong>Sign In →</strong></a></div>';
+        gate.innerHTML = '<div class="notice-bar">Sign in with a verified demo farmer (e.g. <code>KS-0001</code>) to submit a simulated supply request. <a href="' + esc(getViewUrl('auth')) + '" data-nav="auth"><strong>Sign In →</strong></a></div>';
       } else if (farmer.status !== 'verified') {
         gate.innerHTML = '<div class="notice-bar">Account <code>' + esc(farmer.id) + '</code> is ' + verificationBadgeHtml(farmer.status) + '. Supply requests require simulated verification in the <button type="button" class="text-link btn-as-link" data-nav-action="admin">Demo Officer Panel</button>.</div>';
       } else {
@@ -1278,11 +1348,24 @@
       showToast('Demo inquiry saved to the seller\'s local notification inbox.');
     });
 
-    // Hash change routing
-    window.addEventListener('hashchange', function () {
-      var target = parseHashView();
+    // Keep skip link accessible without appending #main-content to the URL
+    var skipLink = document.querySelector('.skip-link');
+    if (skipLink) {
+      skipLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        var mainEl = document.getElementById('main-content');
+        if (mainEl) {
+          mainEl.focus();
+          mainEl.scrollIntoView({ behavior: 'auto' });
+        }
+      });
+    }
+
+    // Browser Back / Forward navigation (clean History API)
+    window.addEventListener('popstate', function () {
+      var target = extractViewFromPath(window.location.pathname);
       if (target !== uiState.view) {
-        navigateTo(target, { skipHash: true });
+        navigateTo(target, { skipHistory: true });
       }
     });
 
@@ -1307,8 +1390,13 @@
 
   // ---------- Boot ----------
   document.addEventListener('DOMContentLoaded', function () {
+    normalizeNavLinks();
     bindEvents();
-    var initial = parseHashView();
-    navigateTo(initial, { skipHash: true });
+    var initial = parseCurrentView();
+    if (initial.migrateUrl) {
+      navigateTo(initial.view, { replace: true });
+    } else {
+      navigateTo(initial.view, { skipHistory: true });
+    }
   });
 })();

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kishan Sathi (किसान साथी) — Redirecting…</title>
+  <script>
+    (function () {
+      var VALID_VIEWS = ['home', 'marketplace', 'prices', 'supplies', 'ivr', 'auth', 'dashboard', 'admin'];
+      var pathname = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var trimmed = pathname.replace(/\/+$/, '');
+      var parts = trimmed.split('/').filter(Boolean);
+
+      // Compute site base path (e.g. '/kishan-sathi/' on GitHub Pages, '/' on localhost)
+      if (parts.length > 0 && VALID_VIEWS.indexOf(parts[parts.length - 1].toLowerCase()) !== -1) {
+        parts.pop();
+      }
+      var basePath = parts.length > 0 ? '/' + parts.join('/') + '/' : '/';
+
+      try {
+        window.sessionStorage.setItem('ks_redirect', pathname + search);
+      } catch (e) { /* ignore storage errors */ }
+
+      window.location.replace(basePath);
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <p>Please enable JavaScript and visit <a href="./">Kishan Sathi Home</a>.</p>
+  </noscript>
+</body>
+</html>
