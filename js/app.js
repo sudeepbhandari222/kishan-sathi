@@ -258,8 +258,8 @@
           '<div class="item-footer">' +
             '<span class="item-total-label">Est. Asking Value<strong>' + esc(Store.formatNpr(total)) + '</strong></span>' +
             (showInquiryBtn
-              ? '<button type="button" class="btn btn-sm btn-outline" data-inquiry-id="' + esc(listing.id) + '">Inquire</button>'
-              : '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-outline" data-nav="marketplace">Details</a>') +
+              ? '<button type="button" class="btn btn-sm btn-accent-blue" data-inquiry-id="' + esc(listing.id) + '">Inquire</button>'
+              : '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-accent-blue" data-nav="marketplace">Details</a>') +
           '</div>' +
         '</div>' +
       '</article>'

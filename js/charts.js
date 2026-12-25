@@ -37,11 +37,13 @@
     // Palette tokens matching style.css
     var isFalling = seriesInfo.trend === 'down';
     var lineColor = isFalling ? '#B91C1C' : '#166534';
-    var fillTop = isFalling ? 'rgba(185, 28, 28, 0.16)' : 'rgba(22, 101, 52, 0.16)';
-    var fillBottom = isFalling ? 'rgba(185, 28, 28, 0.01)' : 'rgba(22, 101, 52, 0.01)';
+    var fillTop = isFalling ? 'rgba(185, 28, 28, 0.16)' : 'rgba(74, 140, 42, 0.22)';
+    var fillBottom = isFalling ? 'rgba(185, 28, 28, 0.01)' : 'rgba(74, 140, 42, 0.02)';
     var gridColor = '#DFE7D9';
-    var labelColor = '#58685D';
+    var labelColor = '#78350F'; // Soil brown axis labels
     var textDark = '#202B23';
+    var avgBlue = '#2563EB'; // Sparing blue accent for 7-day average line
+    var goldRing = '#D1A24E'; // Harvest gold ring on latest point
 
     var padLeft = cssWidth < 460 ? 44 : 56;
     var padRight = 24;
@@ -108,6 +110,25 @@
       };
     });
 
+    // Subtle sparing blue 7-day average reference line
+    var avgVal = values.reduce(function (sum, v) { return sum + v; }, 0) / values.length;
+    var avgY = getY(avgVal);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.52)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(padLeft, avgY);
+    ctx.lineTo(cssWidth - padRight, avgY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = '700 10px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = avgBlue;
+    ctx.fillText('Avg ' + Math.round(avgVal), cssWidth - padRight, avgY - 4);
+    ctx.restore();
+
     // Area fill beneath line
     var gradient = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
     gradient.addColorStop(0, fillTop);
@@ -138,12 +159,20 @@
     points.forEach(function (p, idx) {
       var isLast = idx === points.length - 1;
 
+      // Outer harvest gold halo on latest point
+      if (isLast) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(209, 162, 78, 0.28)';
+        ctx.fill();
+      }
+
       // Outer ring + dot
       ctx.beginPath();
       ctx.arc(p.x, p.y, isLast ? 6 : 4.5, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
-      ctx.strokeStyle = lineColor;
+      ctx.strokeStyle = isLast ? goldRing : lineColor;
       ctx.lineWidth = isLast ? 3 : 2.5;
       ctx.stroke();
 
