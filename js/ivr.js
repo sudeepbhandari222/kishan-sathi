@@ -63,14 +63,32 @@
     feedbackTone: 'info', // 'info' | 'error' | 'success'
     audioEnabled: true,
     dtmfEnabled: true,
-    ttsEnabled: false, // Optional browser fallback (never claimed as real voice)
-    audioStatus: 'Ready (local prompt clip or transcript fallback)',
+    ttsEnabled: true, // Built-in browser speech fallback (Nepali if installed, else English)
+    audioStatus: 'Ready — browser voice readout starts when you press Call',
     callLog: []
   };
 
   var currentAudio = null;
   var audioCtx = null;
+  var cachedVoices = [];
   var listeners = [];
+
+  // Preload browser speech voices when supported (Chrome/Edge populate asynchronously)
+  function refreshVoices() {
+    if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+      try {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        cachedVoices = [];
+      }
+    }
+  }
+  refreshVoices();
+  if (window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+    try {
+      window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    } catch (e) { /* ignore older browsers */ }
+  }
 
   // Optional static Nepali MP3 clip mapping in assets/audio/
   var STATIC_CLIPS = {
@@ -126,7 +144,7 @@
       } catch (e) { /* ignore */ }
       currentAudio = null;
     }
-    if (window.speechSynthesis && window.speechSynthesis.speaking) {
+    if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
       try {
         window.speechSynthesis.cancel();
       } catch (e) { /* ignore */ }
@@ -211,15 +229,39 @@
       return;
     }
     try {
-      var voices = window.speechSynthesis.getVoices() || [];
+      refreshVoices();
+      var voices = cachedVoices;
       var nepaliVoice = voices.find(function (v) { return /^ne/i.test(v.lang); });
-      var utter = new SpeechSynthesisUtterance(nepaliVoice ? textNe : textEn);
-      utter.lang = nepaliVoice ? nepaliVoice.lang : 'en-US';
-      if (nepaliVoice) utter.voice = nepaliVoice;
-      utter.rate = 0.95;
-      session.audioStatus = nepaliVoice
-        ? 'Browser Speech Fallback (Nepali voice)'
-        : 'Browser Speech Fallback (English voice — no Nepali voice installed)';
+      var useNepali = !!nepaliVoice;
+      var utter = new SpeechSynthesisUtterance(useNepali ? textNe : textEn);
+      if (useNepali) {
+        utter.lang = nepaliVoice.lang;
+        utter.voice = nepaliVoice;
+      } else {
+        var engVoice = voices.find(function (v) { return /^en(-|_)/i.test(v.lang); });
+        utter.lang = engVoice ? engVoice.lang : 'en-US';
+        if (engVoice) utter.voice = engVoice;
+      }
+      utter.rate = 0.96;
+
+      var modeLabel = useNepali
+        ? 'Nepali: ' + nepaliVoice.name
+        : 'English — no Nepali voice installed on this browser';
+
+      session.audioStatus = 'Speaking via Browser Speech Fallback (' + modeLabel + ')';
+      utter.onend = function () {
+        if (session.state !== STATES.IDLE) {
+          session.audioStatus = 'Finished speaking (' + modeLabel + ') — press ↻ Replay anytime.';
+          emit();
+        }
+      };
+      utter.onerror = function (ev) {
+        var errCode = ev && ev.error ? ev.error : '';
+        // Ignore benign cancel/interrupt when switching IVR states quickly
+        if (errCode === 'canceled' || errCode === 'interrupted') return;
+        session.audioStatus = 'Browser speech unavailable (' + (errCode || 'error') + ') — transcript active.';
+        emit();
+      };
       window.speechSynthesis.speak(utter);
     } catch (e) {
       session.audioStatus = 'Speech fallback unavailable — transcript active.';
