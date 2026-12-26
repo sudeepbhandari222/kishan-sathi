@@ -81,17 +81,20 @@ Click **Officer Demo** in the top navigation to review accounts, approve/reject 
 ## 5. Where to Change Mock Data
 
 Open **`js/data.js`** to edit:
-- `CROPS` — English/Nepali names, keypad number mapping (`1–6`), and local images.
+- `CROP_CATEGORIES` — Produce categories (`Vegetables`, `Leafy Greens`, `Spices & Aromatics`, `Fruits`, `Grains & Pulses`).
+- `CROPS` — 12 crops with English/Nepali names, categories, keypad mapping (`1–8`), and local images.
 - `MARKETS` — Illustrative demo regional markets (`Butwal`, `Tilottama`, `Kathmandu`).
 - `LOCALITIES` — Sample districts/municipalities.
-- `SUPPLIES` — Seeded fertilizer, compost, and seed items (P1 feature).
-- `createSeedState()` — Initial demo farmers, active listings, 7-day sample price series, orders, inquiries, and demo SMS notifications.
+- `SUPPLIES` — 9 seeded fertilizer, compost, seed, and tools/irrigation items (P1 feature).
+- `createSeedState()` — Initial 5 demo farmers, 14 active listings, 36 seven-day sample price series, orders, inquiries, and demo SMS notifications (`schemaVersion: 2`, with automatic non-destructive migration from `v1`).
 
 ---
 
 ## 6. Optional Nepali Voice Recordings (`assets/audio/`)
 
-The IVR simulator works completely offline with readable **Nepali + English** transcripts even with no audio files. To add real team-recorded Nepali voice prompts, drop small MP3 files into `assets/audio/` using the filenames listed in `assets/audio/README.txt` (`welcome.mp3`, `crop_select.mp3`, `enter_qty.mp3`, `enter_price.mp3`, `review_prompt.mp3`, `success.mp3`, `supply_category.mp3`, `assistance.mp3`, `unverified.mp3`), then set `HAS_AUDIO_CLIPS = true` in `js/data.js`.
+13 natural offline Nepali voice prompt MP3s are **already bundled** in `assets/audio/` (`HAS_AUDIO_CLIPS = true` in `js/data.js`), so the Phone Simulator speaks Nepali directly in **Brave, Chrome, Edge, Firefox, Safari, and mobile browsers** with no internet connection or OS language pack required.
+
+To replace them with your teammates' own voice recordings before the hackathon, swap any file in `assets/audio/` using the filenames listed in `assets/audio/README.txt` (`welcome.mp3`, `crop_select.mp3`, `price_notice.mp3`, `enter_qty.mp3`, `enter_price.mp3`, `review_prompt.mp3`, `success.mp3`, `cancelled.mp3`, `supply_category.mp3`, `supply_qty.mp3`, `supply_success.mp3`, `assistance.mp3`, `unverified.mp3`).
 
 Dynamic price readouts and review summaries are **never** faked with mismatched static audio — they always render accurately in the transcript, with an optional toggle for experimental Browser Speech Synthesis.
 

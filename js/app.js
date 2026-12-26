@@ -243,6 +243,12 @@
     var sellerName = farmer ? farmer.name : 'Unknown Farmer';
     var sellerStatus = farmer ? farmer.status : 'pending';
 
+    var catLabel = '';
+    if (crop.category && Array.isArray(DATA.CROP_CATEGORIES)) {
+      var catObj = DATA.CROP_CATEGORIES.find(function (c) { return c.id === crop.category; });
+      if (catObj) catLabel = catObj.name;
+    }
+
     return (
       '<article class="item-card">' +
         '<div class="item-card-media">' +
@@ -257,6 +263,7 @@
             '<h3 class="item-title">' + esc(crop.nameEn) + '</h3>' +
             '<span class="item-ne">' + esc(crop.nameNe) + '</span>' +
           '</div>' +
+          (catLabel ? '<span class="badge badge-outline-green" style="align-self:flex-start;">' + esc(catLabel) + '</span>' : '') +
           '<div class="item-price-line">' +
             '<span class="item-price-big">' + esc(Store.formatNpr(listing.pricePerKgNpr)) + ' <small>/kg</small></span>' +
             '<span class="item-qty">' + esc(Store.formatKg(listing.quantityKg)) + '</span>' +
@@ -330,11 +337,18 @@
 
   // ---------- MARKETPLACE VIEW ----------
   function populateMarketplaceSelects() {
+    var catSelect = document.getElementById('filter-category');
     var cropSelect = document.getElementById('filter-crop');
     var listCrop = document.getElementById('list-crop');
     var locSelect = document.getElementById('filter-locality');
     var listLoc = document.getElementById('list-locality');
 
+    if (catSelect && catSelect.options.length === 0) {
+      catSelect.innerHTML = '<option value="all">All Categories</option>' +
+        (DATA.CROP_CATEGORIES || []).map(function (cat) {
+          return '<option value="' + esc(cat.id) + '">' + esc(cat.name) + ' (' + esc(cat.nameNe) + ')</option>';
+        }).join('');
+    }
     if (cropSelect && cropSelect.options.length === 0) {
       cropSelect.innerHTML = '<option value="all">All Crops</option>' +
         DATA.CROPS.map(function (c) {
@@ -417,6 +431,7 @@
     renderListingFormGate();
 
     var search = ((document.getElementById('filter-search') || {}).value || '').trim().toLowerCase();
+    var catFilter = (document.getElementById('filter-category') || {}).value || 'all';
     var cropFilter = (document.getElementById('filter-crop') || {}).value || 'all';
     var locFilter = (document.getElementById('filter-locality') || {}).value || 'all';
     var srcFilter = (document.getElementById('filter-source') || {}).value || 'all';
@@ -425,6 +440,8 @@
 
     var filtered = Store.getState().listings.filter(function (l) {
       if (l.status !== 'active') return false;
+      var cropObj = Store.getCropById(l.cropId);
+      if (catFilter !== 'all' && (!cropObj || cropObj.category !== catFilter)) return false;
       if (cropFilter !== 'all' && l.cropId !== cropFilter) return false;
       if (locFilter !== 'all' && l.locality !== locFilter) return false;
       if (srcFilter !== 'all' && l.source !== srcFilter) return false;
@@ -480,7 +497,7 @@
   function resetMarketplaceFilters() {
     var searchEl = document.getElementById('filter-search');
     if (searchEl) searchEl.value = '';
-    ['filter-crop', 'filter-locality', 'filter-source'].forEach(function (id) {
+    ['filter-category', 'filter-crop', 'filter-locality', 'filter-source'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.value = 'all';
     });
@@ -590,7 +607,7 @@
             '<div class="item-card-media">' +
               '<img src="' + esc(s.image) + '" alt="' + esc(s.name) + '" loading="lazy">' +
               '<div class="media-badges">' +
-                '<span class="badge badge-outline-green">' + (s.category === 'fertilizer' ? 'Fertilizer' : 'Seeds') + '</span>' +
+                '<span class="badge badge-outline-green">' + (s.category === 'fertilizer' ? 'Fertilizer' : s.category === 'tools' ? 'Tools & Irrigation' : 'Seeds') + '</span>' +
                 '<span class="badge badge-web">Demo Item</span>' +
               '</div>' +
             '</div>' +
@@ -1220,7 +1237,7 @@
     });
 
     // Marketplace filters
-    ['filter-search', 'filter-crop', 'filter-locality', 'filter-source', 'filter-sort', 'filter-verified'].forEach(function (id) {
+    ['filter-search', 'filter-category', 'filter-crop', 'filter-locality', 'filter-source', 'filter-sort', 'filter-verified'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) {
         el.addEventListener(id === 'filter-search' ? 'input' : 'change', renderMarketplace);

@@ -63,8 +63,8 @@
     feedbackTone: 'info', // 'info' | 'error' | 'success'
     audioEnabled: true,
     dtmfEnabled: true,
-    ttsEnabled: true, // Built-in browser speech fallback (Nepali if installed, else English)
-    audioStatus: 'Ready — browser voice readout starts when you press Call',
+    ttsEnabled: false, // Off by default — bundled Nepali MP3s play automatically!
+    audioStatus: 'Ready — Nepali voice prompts start when you press Call',
     callLog: []
   };
 
@@ -90,15 +90,19 @@
     } catch (e) { /* ignore older browsers */ }
   }
 
-  // Optional static Nepali MP3 clip mapping in assets/audio/
+  // Bundled natural Nepali neural MP3 clips in assets/audio/
   var STATIC_CLIPS = {
     welcome: 'assets/audio/welcome.mp3',
     crop_select: 'assets/audio/crop_select.mp3',
+    price_notice: 'assets/audio/price_notice.mp3',
     enter_qty: 'assets/audio/enter_qty.mp3',
     enter_price: 'assets/audio/enter_price.mp3',
     review_prompt: 'assets/audio/review_prompt.mp3',
     success: 'assets/audio/success.mp3',
+    cancelled: 'assets/audio/cancelled.mp3',
     supply_category: 'assets/audio/supply_category.mp3',
+    supply_qty: 'assets/audio/supply_qty.mp3',
+    supply_success: 'assets/audio/supply_success.mp3',
     assistance: 'assets/audio/assistance.mp3',
     unverified: 'assets/audio/unverified.mp3'
   };
@@ -196,7 +200,13 @@
         var playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(function () {
-            session.audioStatus = 'Playing local Nepali recording (' + prompt.clip + '.mp3)';
+            session.audioStatus = 'Playing Nepali voice (' + prompt.clip + '.mp3)';
+            audio.onended = function () {
+              if (currentAudio === audio) {
+                session.audioStatus = 'Finished Nepali prompt (' + prompt.clip + '.mp3) — press ↻ Replay anytime.';
+                emit();
+              }
+            };
             emit();
           }).catch(function () {
             currentAudio = null;
@@ -378,14 +388,14 @@
         return {
           title: 'Select Crop for Price • बाली छान्नुहोस्',
           screenLines: [
-            '1: आलु (Potato)  4: बन्दा (Cabbage)',
-            '2: गोलभेँडा (Tomato) 5: काउली (Cauliflower)',
-            '3: प्याज (Onion)   6: धान (Rice)',
-            '0: Main Menu  •  9: Repeat'
+            '1: आलु (Potato)    5: काउली (Cauli)',
+            '2: गोलभेँडा (Tomato) 6: धान (Rice)',
+            '3: प्याज (Onion)    7: गाजर (Carrot)',
+            '4: बन्दा (Cabbage)  8: खुर्सानी (Chili)'
           ],
-          textNe: 'बजार मूल्य बुझ्न बाली छान्नुहोस्। आलुको लागि १, गोलभेँडाको लागि २, प्याजको लागि ३, बन्दाको लागि ४, काउलीको लागि ५, धानको लागि ६ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
-          textEn: 'Select a crop for ' + market.label + ' prices: 1 Potato, 2 Tomato, 3 Onion, 4 Cabbage, 5 Cauliflower, 6 Rice. Press 0 for Main Menu.',
-          hint: '1–6 Crop • 0 Menu • 9 Repeat',
+          textNe: 'बजार मूल्य बुझ्न बाली छान्नुहोस्। आलुको लागि १, गोलभेँडाको लागि २, प्याजको लागि ३, बन्दाको लागि ४, काउलीको लागि ५, धानको लागि ६, गाजरको लागि ७ र हरियो खुर्सानीको लागि ८ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
+          textEn: 'Select a crop for ' + market.label + ' prices: 1 Potato, 2 Tomato, 3 Onion, 4 Cabbage, 5 Cauliflower, 6 Rice, 7 Carrot, 8 Green Chili. Press 0 for Main Menu.',
+          hint: '1–8 Crop • 0 Menu • 9 Repeat',
           clip: 'crop_select',
           dynamic: false
         };
@@ -404,7 +414,7 @@
           textNe: market.nameNe + ' बजारको नमुना मूल्य अनुसार ' + info.crop.nameNe + ' प्रति किलो ' + info.latestPrice + ' रुपैयाँ रहेको छ। मिति: ' + info.latestDate + '। अर्को बाली हेर्न १ र मुख्य मेनुको लागि ० थिच्नुहोस्।',
           textEn: 'Sample demo price in ' + market.label + ' for ' + info.crop.nameEn + ': ' + Store.formatNpr(info.latestPrice) + ' per kg (' + trendText + ', ' + info.latestDate + '). Source: ' + info.source + '. Press 1 for another crop or 0 for Main Menu.',
           hint: '1 Another crop • 0 Menu • 9 Repeat',
-          clip: null,
+          clip: 'price_notice',
           dynamic: true
         };
       }
@@ -429,14 +439,14 @@
         return {
           title: 'Sell Produce — Crop • बाली छान्नुहोस्',
           screenLines: [
-            '1: आलु (Potato)  4: बन्दा (Cabbage)',
-            '2: गोलभेँडा (Tomato) 5: काउली (Cauliflower)',
-            '3: प्याज (Onion)   6: धान (Rice)',
-            '0: Main Menu  •  9: Repeat'
+            '1: आलु (Potato)    5: काउली (Cauli)',
+            '2: गोलभेँडा (Tomato) 6: धान (Rice)',
+            '3: प्याज (Onion)    7: गाजर (Carrot)',
+            '4: बन्दा (Cabbage)  8: खुर्सानी (Chili)'
           ],
-          textNe: 'बिक्री गर्न चाहेको बाली छान्नुहोस्। आलुको लागि १, गोलभेँडाको लागि २, प्याजको लागि ३, बन्दाको लागि ४, काउलीको लागि ५, धानको लागि ६ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
-          textEn: 'Choose the crop you want to list for sale: 1 Potato, 2 Tomato, 3 Onion, 4 Cabbage, 5 Cauliflower, 6 Rice. Press 0 for Main Menu.',
-          hint: '1–6 Crop • 0 Menu • 9 Repeat',
+          textNe: 'बिक्री गर्न चाहेको बाली छान्नुहोस्। आलुको लागि १, गोलभेँडाको लागि २, प्याजको लागि ३, बन्दाको लागि ४, काउलीको लागि ५, धानको लागि ६, गाजरको लागि ७ र हरियो खुर्सानीको लागि ८ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
+          textEn: 'Choose the crop you want to list for sale: 1 Potato, 2 Tomato, 3 Onion, 4 Cabbage, 5 Cauliflower, 6 Rice, 7 Carrot, 8 Green Chili. Press 0 for Main Menu.',
+          hint: '1–8 Crop • 0 Menu • 9 Repeat',
           clip: 'crop_select',
           dynamic: false
         };
@@ -518,22 +528,22 @@
           textNe: 'बिक्री दर्ता रद्द गरिएको छ। कुनै नयाँ विवरण सुरक्षित गरिएको छैन। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
           textEn: 'Listing cancelled. Nothing was saved to the marketplace. Press 0 to return to Main Menu.',
           hint: '0 Menu • 9 Repeat',
-          clip: null,
+          clip: 'cancelled',
           dynamic: false
         };
 
       case STATES.SUPPLY_CATEGORY:
         return {
-          title: 'Request Supplies • मल तथा बीउ',
+          title: 'Request Supplies • मल, बीउ र औजार',
           screenLines: [
             '1: Fertilizers (मल)',
             '2: Seeds (बीउ)',
-            'Demo request only — no payment',
+            '3: Tools & Irrigation (औजार)',
             '0: Main Menu  •  9: Repeat'
           ],
-          textNe: 'मल तथा बीउ अनुरोध गर्न श्रेणी छान्नुहोस्। मलको लागि १ र बीउको लागि २ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
-          textEn: 'Choose a supply category: press 1 for Fertilizers or 2 for Seeds. Simulated request only — no checkout or delivery. Press 0 for Main Menu.',
-          hint: '1 Fertilizers • 2 Seeds • 0 Menu • 9 Repeat',
+          textNe: 'सामग्री अनुरोध गर्न श्रेणी छान्नुहोस्। मलको लागि १, बीउको लागि २, र कृषि औजार तथा सिँचाइको लागि ३ थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
+          textEn: 'Choose a supply category: press 1 for Fertilizers, 2 for Seeds, or 3 for Tools & Irrigation. Simulated request only — no checkout or delivery. Press 0 for Main Menu.',
+          hint: '1 Fertilizers • 2 Seeds • 3 Tools • 0 Menu • 9 Repeat',
           clip: 'supply_category',
           dynamic: false
         };
@@ -547,8 +557,13 @@
         var neChoices = items.map(function (it, i) {
           return it.nameNe + ' को लागि ' + (i + 1);
         }).join(', ');
+        var catTitle = session.selectedSupplyCategory === 'seeds'
+          ? 'Select Seeds • बीउ छान्नुहोस्'
+          : session.selectedSupplyCategory === 'tools'
+            ? 'Select Tools • औजार छान्नुहोस्'
+            : 'Select Fertilizer • मल छान्नुहोस्';
         return {
-          title: (session.selectedSupplyCategory === 'seeds' ? 'Select Seeds • बीउ छान्नुहोस्' : 'Select Fertilizer • मल छान्नुहोस्'),
+          title: catTitle,
           screenLines: lines,
           textNe: 'कृपया छान्नुहोस्: ' + neChoices + ' थिच्नुहोस्। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
           textEn: 'Select an item by number: ' + items.map(function (it, i) { return (i + 1) + ' ' + it.name + ' (' + Store.formatNpr(it.unitPriceNpr) + '/' + it.unit + ')'; }).join(', ') + '. Press 0 for Main Menu.',
@@ -569,7 +584,7 @@
           textNe: 'तपाईंलाई ' + (supply ? supply.nameNe : 'सामग्री') + ' कति थान चाहिन्छ? पूरा अंक थिचेर ह्यास (#) थिच्नुहोस्।',
           textEn: 'Enter how many units (' + (supply ? supply.unit : 'unit') + ') of ' + (supply ? supply.name : 'item') + ' you want to request, then press #.',
           hint: '0–9 Whole digits • # Confirm • C Clear • ⌫ Backspace',
-          clip: null,
+          clip: 'supply_qty',
           dynamic: true
         };
 
@@ -600,10 +615,10 @@
             'View in Supplies / Dashboard.',
             '0: Main Menu  •  Hang Up'
           ],
-          textNe: 'तपाईंको मल वा बीउको नमुना अनुरोध सुरक्षित भयो। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
+          textNe: 'तपाईंको सामग्रीको नमुना अनुरोध सुरक्षित भयो। मुख्य मेनुमा फर्कन ० थिच्नुहोस्।',
           textEn: 'Simulated supply request ' + (session.lastOrderId || '') + ' saved locally as requested. View it on the Supplies page or your Farmer Dashboard. Press 0 for Main Menu.',
           hint: '0 Menu • Hang Up • 9 Repeat',
-          clip: 'success',
+          clip: 'supply_success',
           dynamic: false
         };
 
@@ -909,7 +924,7 @@
       case STATES.PRICE_SELECT_CROP: {
         var priceCrop = Store.getCropByKeypad(key);
         if (!priceCrop) {
-          handleInvalidKey(key, 'Choose 1–6 for a crop, or 0 for Main Menu.');
+          handleInvalidKey(key, 'Choose 1–8 for a crop, or 0 for Main Menu.');
           return;
         }
         session.selectedCropId = priceCrop.id;
@@ -928,7 +943,7 @@
       case STATES.SELL_SELECT_CROP: {
         var sellCrop = Store.getCropByKeypad(key);
         if (!sellCrop) {
-          handleInvalidKey(key, 'Choose 1–6 for a crop, or 0 for Main Menu.');
+          handleInvalidKey(key, 'Choose 1–8 for a crop, or 0 for Main Menu.');
           return;
         }
         session.selectedCropId = sellCrop.id;
@@ -974,8 +989,11 @@
         } else if (key === '2') {
           session.selectedSupplyCategory = 'seeds';
           transitionTo(STATES.SUPPLY_ITEM);
+        } else if (key === '3') {
+          session.selectedSupplyCategory = 'tools';
+          transitionTo(STATES.SUPPLY_ITEM);
         } else {
-          handleInvalidKey(key, 'Press 1 for Fertilizers, 2 for Seeds, or 0 for Main Menu.');
+          handleInvalidKey(key, 'Press 1 for Fertilizers, 2 for Seeds, 3 for Tools & Irrigation, or 0 for Main Menu.');
         }
         break;
 

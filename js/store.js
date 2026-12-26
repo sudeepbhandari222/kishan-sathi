@@ -101,7 +101,7 @@
     return (
       obj &&
       typeof obj === 'object' &&
-      obj.schemaVersion === 1 &&
+      (obj.schemaVersion === 1 || obj.schemaVersion === 2) &&
       Array.isArray(obj.farmers) &&
       Array.isArray(obj.listings) &&
       Array.isArray(obj.marketPrices) &&
@@ -112,6 +112,37 @@
       obj.session &&
       typeof obj.session === 'object'
     );
+  }
+
+  // Non-destructive upgrade from schemaVersion 1 -> 2 (adds new crops, supplies, farmer & listings)
+  function migrateStateIfNeeded(parsed) {
+    if (parsed.schemaVersion >= 2) return false;
+    var fresh = DATA.createSeedState();
+
+    fresh.farmers.forEach(function (f) {
+      if (!parsed.farmers.some(function (x) { return x.id === f.id; })) {
+        parsed.farmers.push(f);
+      }
+    });
+    fresh.listings.forEach(function (l) {
+      if (!parsed.listings.some(function (x) { return x.id === l.id; })) {
+        parsed.listings.push(l);
+      }
+    });
+    fresh.marketPrices.forEach(function (mp) {
+      var exists = parsed.marketPrices.some(function (x) {
+        return x.marketId === mp.marketId && x.cropId === mp.cropId;
+      });
+      if (!exists) parsed.marketPrices.push(mp);
+    });
+    fresh.supplies.forEach(function (s) {
+      if (!parsed.supplies.some(function (x) { return x.id === s.id; })) {
+        parsed.supplies.push(s);
+      }
+    });
+
+    parsed.schemaVersion = 2;
+    return true;
   }
 
   function loadState() {
@@ -130,7 +161,11 @@
         memoryState = DATA.createSeedState();
         return memoryState;
       }
+      var migrated = migrateStateIfNeeded(parsed);
       memoryState = parsed;
+      if (migrated) {
+        saveState(parsed, { silent: true });
+      }
       return memoryState;
     } catch (err) {
       if (err && err.name === 'SyntaxError') {

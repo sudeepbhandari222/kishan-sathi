@@ -346,6 +346,10 @@
             <input id="filter-search" type="search" placeholder="Search tomato, potato, Butwal, Ram…">
           </div>
           <div class="filter-field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"></select>
+          </div>
+          <div class="filter-field">
             <label for="filter-crop">Crop</label>
             <select id="filter-crop"></select>
           </div>
@@ -474,6 +478,7 @@
           <button type="button" class="tab-btn active" data-supply-cat="all">All Supplies</button>
           <button type="button" class="tab-btn" data-supply-cat="fertilizer">Fertilizers &amp; Compost</button>
           <button type="button" class="tab-btn" data-supply-cat="seeds">Seeds</button>
+          <button type="button" class="tab-btn" data-supply-cat="tools">Tools &amp; Irrigation</button>
         </div>
 
         <div id="supplies-grid" class="card-grid card-grid-3"></div>
@@ -555,8 +560,8 @@
                 <button type="button" class="kp-btn" data-key="4"><strong>4</strong><small>Help / बन्दा</small></button>
                 <button type="button" class="kp-btn" data-key="5"><strong>5</strong><small>काउली</small></button>
                 <button type="button" class="kp-btn" data-key="6"><strong>6</strong><small>धान</small></button>
-                <button type="button" class="kp-btn" data-key="7"><strong>7</strong><small>&nbsp;</small></button>
-                <button type="button" class="kp-btn" data-key="8"><strong>8</strong><small>&nbsp;</small></button>
+                <button type="button" class="kp-btn" data-key="7"><strong>7</strong><small>गाजर</small></button>
+                <button type="button" class="kp-btn" data-key="8"><strong>8</strong><small>खुर्सानी</small></button>
                 <button type="button" class="kp-btn" data-key="9"><strong>9</strong><small>Repeat</small></button>
                 <button type="button" class="kp-btn kp-special" data-key="*"><strong>*</strong><small>Decimal (.)</small></button>
                 <button type="button" class="kp-btn" data-key="0"><strong>0</strong><small>Menu</small></button>
@@ -610,15 +615,15 @@
               <div class="audio-controls">
                 <label class="checkbox-label">
                   <input type="checkbox" id="ivr-toggle-audio" checked>
-                  <span>Local prompt audio (if MP3s added)</span>
+                  <span>Nepali voice prompts (bundled offline MP3s — works in Brave, Chrome, Edge &amp; Mobile)</span>
                 </label>
                 <label class="checkbox-label">
                   <input type="checkbox" id="ivr-toggle-dtmf" checked>
                   <span>Keypad DTMF beep</span>
                 </label>
                 <label class="checkbox-label">
-                  <input type="checkbox" id="ivr-toggle-tts" checked>
-                  <span>Browser voice readout (built-in browser TTS — speaks Nepali if installed, else English)</span>
+                  <input type="checkbox" id="ivr-toggle-tts">
+                  <span>Extra browser TTS fallback (for dynamic values if MP3s muted/missing)</span>
                 </label>
                 <p class="muted-text small-note" id="ivr-audio-status"></p>
               </div>
