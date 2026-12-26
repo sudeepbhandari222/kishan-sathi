@@ -508,68 +508,85 @@
 
       <div class="container view-body">
         <div class="ivr-layout">
-          <!-- Left: Physical-Style Feature Phone -->
+          <!-- Left: Authentic Classic Candy-Bar Keypad Feature Phone -->
           <div class="phone-column">
-            <div class="phone-device" role="region" aria-label="Simulated Keypad Phone">
-              <div class="phone-top-bar">
-                <div class="phone-speaker" aria-hidden="true"></div>
-                <span class="phone-brand">KISHAN SATHI</span>
-                <div class="phone-signal" aria-hidden="true">
-                  <span class="sig-bar"></span><span class="sig-bar"></span><span class="sig-bar"></span><span class="sig-dot"></span>
-                  <span class="sim-tag">SIM</span>
+            <div class="phone-device" role="region" aria-label="Simulated Keypad Feature Phone">
+              <!-- Earpiece grille & stamped brand -->
+              <div class="fp-earpiece" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="fp-brand-stamp">KISHAN SATHI</div>
+
+              <!-- Recessed bezel + compact sage-green monochrome backlit LCD -->
+              <div class="fp-screen-bezel">
+                <div class="phone-screen" id="ivr-screen">
+                  <div class="fp-lcd-topbar">
+                    <span class="fp-sig" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i>
+                    </span>
+                    <span id="ivr-status-pill" class="fp-lcd-status">55555</span>
+                    <span class="fp-batt" aria-hidden="true"><b></b></span>
+                  </div>
+
+                  <div class="fp-lcd-main" id="ivr-lcd-main">
+                    <div class="fp-lcd-title" id="ivr-screen-title" hidden></div>
+                    <div class="fp-lcd-primary" id="ivr-lcd-primary">55555</div>
+                    <div class="fp-lcd-sub" id="ivr-lcd-sub"></div>
+                    <div class="fp-lcd-rows" id="ivr-screen-lines"></div>
+                    <div id="ivr-screen-feedback" class="fp-lcd-error" hidden></div>
+                  </div>
+
+                  <div class="fp-lcd-softkeys" aria-hidden="true">
+                    <span id="ivr-soft-left">Clear</span>
+                    <span id="ivr-soft-right">Back</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- LCD Screen -->
-              <div class="phone-screen" id="ivr-screen">
-                <div class="screen-status-row">
-                  <span id="ivr-status-pill" class="screen-pill">IDLE</span>
-                  <span id="ivr-state-code" class="screen-code">STATE: IDLE</span>
+              <!-- Classic Feature-Phone Control Deck (Soft Keys + D-Pad + Call/End) -->
+              <div class="fp-control-deck">
+                <div class="fp-deck-col">
+                  <button type="button" id="btn-ivr-clear" class="fp-soft-btn" aria-label="Left soft key: Clear or Menu">—</button>
+                  <button type="button" id="btn-ivr-call" class="fp-call-btn" aria-label="Start simulated call" title="Call">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2Z"/>
+                    </svg>
+                  </button>
                 </div>
-                <div class="screen-dial-row">
-                  <span class="screen-dial-label" id="ivr-dial-label">DIAL:</span>
-                  <strong class="screen-dial-value" id="ivr-dial-display">55555</strong>
+
+                <div class="fp-dpad" aria-label="Navigation pad">
+                  <button type="button" id="btn-ivr-replay" class="fp-dpad-ok" aria-label="OK or replay voice prompt" title="OK / Replay">OK</button>
                 </div>
-                <h2 class="screen-title" id="ivr-screen-title">Ready to Dial</h2>
-                <div class="screen-lines" id="ivr-screen-lines"></div>
-                <div id="ivr-screen-feedback" class="screen-feedback" hidden></div>
+
+                <div class="fp-deck-col">
+                  <button type="button" id="btn-ivr-back" class="fp-soft-btn" aria-label="Right soft key: Back or Repeat">—</button>
+                  <button type="button" id="btn-ivr-hangup" class="fp-end-btn" aria-label="End simulated call" title="End Call">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a1 1 0 0 1 0-1.42C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.42l-2.48 2.48a1 1 0 0 1-.71.29c-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9Z"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <!-- Call Controls -->
-              <div class="phone-call-row">
-                <button type="button" id="btn-ivr-call" class="btn-phone-call" aria-label="Start simulated call">
-                  <span aria-hidden="true">☏</span> Call
-                </button>
-                <button type="button" id="btn-ivr-hangup" class="btn-phone-hangup" aria-label="Hang up simulated call">
-                  <span aria-hidden="true">✕</span> Hang Up
-                </button>
+              <!-- Sculpted Physical 3×4 T9 Keypad -->
+              <div class="phone-keypad" role="group" aria-label="Physical phone keypad">
+                <button type="button" class="kp-btn" data-key="1"><strong>1</strong><small>∞</small></button>
+                <button type="button" class="kp-btn" data-key="2"><strong>2</strong><small>ABC</small></button>
+                <button type="button" class="kp-btn" data-key="3"><strong>3</strong><small>DEF</small></button>
+                <button type="button" class="kp-btn" data-key="4"><strong>4</strong><small>GHI</small></button>
+                <button type="button" class="kp-btn" data-key="5"><strong>5</strong><small>JKL</small></button>
+                <button type="button" class="kp-btn" data-key="6"><strong>6</strong><small>MNO</small></button>
+                <button type="button" class="kp-btn" data-key="7"><strong>7</strong><small>PQRS</small></button>
+                <button type="button" class="kp-btn" data-key="8"><strong>8</strong><small>TUV</small></button>
+                <button type="button" class="kp-btn" data-key="9"><strong>9</strong><small>WXYZ</small></button>
+                <button type="button" class="kp-btn" data-key="*"><strong>*</strong><small>+ .</small></button>
+                <button type="button" class="kp-btn" data-key="0"><strong>0</strong><small>␣</small></button>
+                <button type="button" class="kp-btn" data-key="#"><strong>#</strong><small>OK</small></button>
               </div>
 
-              <!-- Dedicated Utility Row (keeps 0 & 9 pure digits in numeric entry) -->
-              <div class="phone-util-row">
-                <button type="button" id="btn-ivr-clear" class="btn-util" aria-label="Clear input">C Clear</button>
-                <button type="button" id="btn-ivr-back" class="btn-util" aria-label="Backspace">⌫ Back</button>
-                <button type="button" id="btn-ivr-replay" class="btn-util" aria-label="Replay current prompt">↻ Replay</button>
-              </div>
-
-              <!-- 3×4 Tactile Keypad -->
-              <div class="phone-keypad" role="group" aria-label="Phone keypad">
-                <button type="button" class="kp-btn" data-key="1"><strong>1</strong><small>Prices / आलु</small></button>
-                <button type="button" class="kp-btn" data-key="2"><strong>2</strong><small>Sell / गोलभेँडा</small></button>
-                <button type="button" class="kp-btn" data-key="3"><strong>3</strong><small>Supply / प्याज</small></button>
-                <button type="button" class="kp-btn" data-key="4"><strong>4</strong><small>Help / बन्दा</small></button>
-                <button type="button" class="kp-btn" data-key="5"><strong>5</strong><small>काउली</small></button>
-                <button type="button" class="kp-btn" data-key="6"><strong>6</strong><small>धान</small></button>
-                <button type="button" class="kp-btn" data-key="7"><strong>7</strong><small>गाजर</small></button>
-                <button type="button" class="kp-btn" data-key="8"><strong>8</strong><small>खुर्सानी</small></button>
-                <button type="button" class="kp-btn" data-key="9"><strong>9</strong><small>Repeat</small></button>
-                <button type="button" class="kp-btn kp-special" data-key="*"><strong>*</strong><small>Decimal (.)</small></button>
-                <button type="button" class="kp-btn" data-key="0"><strong>0</strong><small>Menu</small></button>
-                <button type="button" class="kp-btn kp-special" data-key="#"><strong>#</strong><small>Confirm</small></button>
-              </div>
-
-              <p class="phone-kbd-hint">Tip: You can also type <code>0–9</code>, <code>*</code>, <code>#</code>, or <code>Backspace</code> on your computer keyboard.</p>
+              <div class="fp-mic-hole" aria-hidden="true"></div>
             </div>
+            <p class="fp-external-hint">Use clicks or keyboard <code>0–9</code>, <code>*</code> (decimal), <code>#</code> (confirm), <code>Backspace</code>.</p>
           </div>
 
           <!-- Right: Caller Controls, Nepali Transcript, Audio Settings, Log -->

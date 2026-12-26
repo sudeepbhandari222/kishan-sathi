@@ -692,46 +692,65 @@
       callerBadge.outerHTML = '<span id="ivr-caller-badge">' + (snap.caller ? verificationBadgeHtml(snap.caller.status) : verificationBadgeHtml('guest')) + '</span>';
     }
 
-    // Screen elements
+    // Classic feature-phone LCD elements (strictly relevant call/menu data only)
+    var p = snap.prompt;
     var statusPill = document.getElementById('ivr-status-pill');
     if (statusPill) {
-      statusPill.textContent = snap.isInCall ? 'IN CALL (SIM)' : 'IDLE';
-      statusPill.classList.toggle('live', snap.isInCall);
+      statusPill.textContent = snap.isInCall ? (DATA.SHORT_CODE + '  ' + snap.callTimer) : 'KISHAN SATHI';
     }
-    var stateCode = document.getElementById('ivr-state-code');
-    if (stateCode) stateCode.textContent = snap.state;
 
-    var dialLabel = document.getElementById('ivr-dial-label');
-    var dialDisplay = document.getElementById('ivr-dial-display');
-    if (dialLabel && dialDisplay) {
-      if (!snap.isInCall) {
-        dialLabel.textContent = 'DIAL:';
-        dialDisplay.textContent = snap.dialBuffer || '—';
-      } else if (snap.isNumericEntry) {
-        dialLabel.textContent = 'INPUT:';
-        dialDisplay.textContent = snap.inputDisplay;
+    var titleEl = document.getElementById('ivr-screen-title');
+    if (titleEl) {
+      if (p.title) {
+        titleEl.textContent = p.title;
+        titleEl.hidden = false;
       } else {
-        dialLabel.textContent = 'CODE:';
-        dialDisplay.textContent = DATA.SHORT_CODE;
+        titleEl.textContent = '';
+        titleEl.hidden = true;
       }
     }
 
-    var screenTitle = document.getElementById('ivr-screen-title');
-    if (screenTitle) screenTitle.textContent = snap.prompt.title;
+    var primaryEl = document.getElementById('ivr-lcd-primary');
+    if (primaryEl) {
+      if (p.lcdPrimary) {
+        primaryEl.textContent = p.lcdPrimary;
+        primaryEl.hidden = false;
+      } else {
+        primaryEl.textContent = '';
+        primaryEl.hidden = true;
+      }
+    }
+
+    var subEl = document.getElementById('ivr-lcd-sub');
+    if (subEl) {
+      if (p.lcdSub) {
+        subEl.textContent = p.lcdSub;
+        subEl.hidden = false;
+      } else {
+        subEl.textContent = '';
+        subEl.hidden = true;
+      }
+    }
 
     var screenLines = document.getElementById('ivr-screen-lines');
     if (screenLines) {
-      screenLines.innerHTML = snap.prompt.screenLines.map(function (line) {
-        return '<p>' + esc(line) + '</p>';
+      var rows = p.lcdRows || p.screenLines || [];
+      screenLines.classList.toggle('is-grid', p.lcdKind === 'grid');
+      screenLines.innerHTML = rows.map(function (line) {
+        return '<div class="fp-lcd-row">' + esc(line) + '</div>';
       }).join('');
     }
+
+    var softLeft = document.getElementById('ivr-soft-left');
+    var softRight = document.getElementById('ivr-soft-right');
+    if (softLeft) softLeft.textContent = p.softLeft || 'Clear';
+    if (softRight) softRight.textContent = p.softRight || 'Back';
 
     var feedbackEl = document.getElementById('ivr-screen-feedback');
     if (feedbackEl) {
       if (snap.feedbackMessage) {
         feedbackEl.hidden = false;
         feedbackEl.textContent = snap.feedbackMessage;
-        feedbackEl.className = 'screen-feedback tone-' + (snap.feedbackTone || 'info');
       } else {
         feedbackEl.hidden = true;
       }

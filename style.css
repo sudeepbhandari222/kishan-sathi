@@ -1840,269 +1840,383 @@ p {
   border-bottom: none;
 }
 
-/* ---------- IVR Phone Simulator ---------- */
+/* ---------- Authentic Classic Candy-Bar Keypad Feature Phone ---------- */
 .ivr-layout {
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 28px;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
   align-items: start;
 }
-.phone-device {
-  background: linear-gradient(165deg, #1E321D 0%, #112111 100%);
-  border: 3px solid #355433;
-  border-radius: 34px;
-  padding: 20px 18px 22px;
-  box-shadow: var(--shadow-lg);
-  color: var(--bg-page);
+.phone-column {
   position: sticky;
   top: 90px;
 }
-.phone-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  gap: 8px;
-}
-.phone-speaker {
-  width: 44px;
-  height: 5px;
-  border-radius: 99px;
-  background: #426340;
-}
-.phone-brand {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #B6EE7A;
-}
-.phone-signal {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-}
-.sig-bar {
-  width: 3px;
-  background: #7DE156;
-  border-radius: 1px;
-}
-.sig-bar:nth-child(1) { height: 5px; }
-.sig-bar:nth-child(2) { height: 8px; }
-.sig-bar:nth-child(3) { height: 11px; }
-.sim-tag {
-  font-size: 0.62rem;
-  font-weight: 800;
-  color: var(--gold-harvest);
-  margin-left: 4px;
-  line-height: 1;
+.phone-device {
+  width: 288px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: linear-gradient(170deg, #2B3B31 0%, #1C2721 55%, #141D18 100%);
+  border: 2px solid #3D5245;
+  border-radius: 38px 38px 52px 52px;
+  padding: 20px 18px 18px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.45),
+    0 22px 44px rgba(11, 28, 16, 0.34),
+    0 6px 14px rgba(0, 0, 0, 0.22);
+  color: #E7F0EA;
 }
 
-.phone-screen {
-  background: #173F16;
-  border: 2px solid #4CA525;
-  border-radius: 16px;
-  padding: 14px 15px;
-  min-height: 200px;
+/* Earpiece dot grille */
+.fp-earpiece {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
-  margin-bottom: 14px;
-}
-.screen-status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.screen-pill {
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--bg-white);
-  letter-spacing: 0.06em;
-}
-.screen-pill.live {
-  background: #7DE156;
-  color: #0E2A0D;
-}
-.screen-code {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: rgba(231, 249, 200, 0.78);
-}
-.screen-dial-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  padding-bottom: 5px;
-}
-.screen-dial-label {
-  font-size: 0.72rem;
-  color: #B6EE7A;
-  font-weight: 700;
-}
-.screen-dial-value {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
-  color: var(--bg-white);
-}
-.screen-title {
-  font-size: 0.96rem;
-  color: #E7F9C8;
-  margin: 2px 0;
-  font-family: var(--font-sans);
-}
-.screen-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.84rem;
-  line-height: 1.38;
-  color: rgba(255, 255, 255, 0.93);
-}
-.screen-lines p {
-  margin: 0;
-}
-.screen-feedback {
-  margin-top: auto;
-  padding: 6px 8px;
-  border-radius: 7px;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-.screen-feedback.tone-info {
-  background: rgba(231, 249, 200, 0.16);
-  color: #E7F9C8;
-}
-.screen-feedback.tone-success {
-  background: rgba(125, 225, 86, 0.22);
-  color: #DCFCE7;
-}
-.screen-feedback.tone-error {
-  background: rgba(248, 113, 113, 0.24);
-  color: #FEE2E2;
-}
-
-.phone-call-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.btn-phone-call,
-.btn-phone-hangup {
-  min-height: 46px;
-  border-radius: 12px;
-  border: none;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform var(--ease), filter var(--ease);
+  margin: 2px auto 10px;
 }
-.btn-phone-call {
-  background: var(--green-primary);
-  color: var(--bg-white);
-}
-.btn-phone-hangup {
-  background: #C82828;
-  color: var(--bg-white);
-}
-.btn-phone-call:hover,
-.btn-phone-hangup:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+.fp-earpiece span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0C120E;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.phone-util-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+.fp-brand-stamp {
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: rgba(231, 240, 234, 0.72);
+  margin-bottom: 10px;
 }
-.btn-util {
-  min-height: 38px;
-  border-radius: 9px;
-  border: 1px solid #3C5D3A;
-  background: #223B21;
-  color: #E7F9C8;
-  font-family: inherit;
-  font-size: 0.8rem;
+
+/* Glossy dark bezel around compact monochrome backlit LCD */
+.fp-screen-bezel {
+  background: #0E1511;
+  border-radius: 14px 14px 18px 18px;
+  padding: 10px 10px 11px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: 16px;
+}
+
+/* Classic Nokia sage-green monochrome backlit LCD */
+.phone-screen {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(16, 36, 18, 0.03) 0px,
+      rgba(16, 36, 18, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(160deg, #D3E3C2 0%, #BDD3A8 100%);
+  border: 2px solid #8AA374;
+  border-radius: 6px;
+  padding: 7px 9px 6px;
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #102412;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 2px 6px rgba(16, 36, 18, 0.22);
+  overflow: hidden;
+}
+
+.fp-lcd-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(16, 36, 18, 0.25);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fp-sig {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.fp-sig i {
+  display: block;
+  width: 2.5px;
+  background: #102412;
+}
+.fp-sig i:nth-child(1) { height: 3px; }
+.fp-sig i:nth-child(2) { height: 5px; }
+.fp-sig i:nth-child(3) { height: 7px; }
+.fp-sig i:nth-child(4) { height: 10px; }
+
+.fp-lcd-status {
+  font-weight: 800;
+  color: #102412;
+}
+
+.fp-batt {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 9px;
+  border: 1.5px solid #102412;
+  padding: 1px;
+}
+.fp-batt::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 2px;
+  width: 2px;
+  height: 3px;
+  background: #102412;
+}
+.fp-batt b {
+  display: block;
+  width: 82%;
+  height: 100%;
+  background: #102412;
+}
+
+.fp-lcd-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 0;
+  min-height: 0;
+}
+.fp-lcd-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #102412;
+  text-align: center;
+  line-height: 1.15;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed rgba(16, 36, 18, 0.25);
+}
+.fp-lcd-primary {
+  font-family: var(--font-mono);
+  font-size: 1.32rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: #0B1B0D;
+  line-height: 1.15;
+}
+.fp-lcd-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: background var(--ease);
+  text-align: center;
+  color: #18351B;
+  line-height: 1.15;
 }
-.btn-util:hover {
-  background: #2F4F2E;
+.fp-lcd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #102412;
+}
+.fp-lcd-rows.is-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 6px;
+  font-size: 0.68rem;
+}
+.fp-lcd-row {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fp-lcd-error {
+  margin-top: 2px;
+  padding: 2px 5px;
+  background: #102412;
+  color: #D3E3C2;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 2px;
 }
 
+.fp-lcd-softkeys {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 3px;
+  border-top: 1px solid rgba(16, 36, 18, 0.25);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #102412;
+}
+
+/* Classic Feature-Phone Control Deck (Soft Keys + D-Pad + Call / End) */
+.fp-control-deck {
+  display: grid;
+  grid-template-columns: 1fr 78px 1fr;
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+.fp-deck-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fp-soft-btn,
+.fp-call-btn,
+.fp-end-btn {
+  border: 1px solid #0C120E;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  transition: transform 80ms ease, filter 120ms ease;
+  box-shadow: 0 3px 0 #0B100D, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.fp-soft-btn {
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3A4B40, #25332B);
+  color: #E5EFE8;
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+.fp-call-btn {
+  height: 36px;
+  border-radius: 12px 12px 16px 16px;
+  background: linear-gradient(180deg, #27B359, #18803E);
+  color: #FFFFFF;
+}
+.fp-end-btn {
+  height: 36px;
+  border-radius: 12px 12px 16px 16px;
+  background: linear-gradient(180deg, #D93838, #A81E1E);
+  color: #FFFFFF;
+}
+.fp-soft-btn:hover,
+.fp-call-btn:hover,
+.fp-end-btn:hover {
+  filter: brightness(1.08);
+}
+.fp-soft-btn:active,
+.fp-call-btn:active,
+.fp-end-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0B100D;
+}
+
+/* Raised 4-way rounded square D-pad */
+.fp-dpad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #43574A 0%, #243129 100%);
+  border: 2px solid #0E1511;
+  padding: 11px;
+  box-shadow: 0 3px 0 #0B100D, inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+.fp-dpad-ok {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid #0C120E;
+  background: linear-gradient(180deg, #233029, #141D18);
+  color: #D9E8DE;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 80ms ease, background 120ms ease;
+}
+.fp-dpad-ok:hover {
+  background: linear-gradient(180deg, #2C3D34, #1A2620);
+}
+.fp-dpad-ok:active {
+  transform: scale(0.94);
+}
+
+/* Sculpted rubberized physical 3×4 T9 keypad */
 .phone-keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
+  gap: 8px 9px;
 }
 .kp-btn {
-  min-height: 54px;
-  border-radius: 12px;
-  border: 1px solid #3B5A39;
-  background: #253E24;
-  color: var(--bg-white);
+  min-height: 42px;
+  border-radius: 14px;
+  border: 1px solid #0C120E;
+  background: linear-gradient(180deg, #35463C 0%, #233028 100%);
+  color: #F4F9F5;
   font-family: inherit;
   cursor: pointer;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  padding: 4px;
-  transition: background var(--ease), transform 90ms ease;
+  gap: 4px;
+  padding: 6px 4px;
+  box-shadow:
+    0 3px 0 #0B100D,
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 70ms ease, box-shadow 70ms ease, background 100ms ease;
 }
 .kp-btn strong {
-  font-size: 1.25rem;
-  line-height: 1.05;
+  font-size: 1.16rem;
+  font-weight: 800;
+  line-height: 1;
 }
 .kp-btn small {
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.1;
-  margin-top: 2px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(214, 232, 219, 0.72);
+  line-height: 1;
 }
 .kp-btn:hover {
-  background: #315030;
+  background: linear-gradient(180deg, #3E5347 0%, #2B3B31 100%);
 }
 .kp-btn:active,
 .kp-btn.is-pressed {
-  transform: scale(0.95);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0B100D;
   background: var(--gold-harvest);
-  color: var(--green-forest-deep);
+  color: #102412;
 }
+.kp-btn:active small,
 .kp-btn.is-pressed small {
-  color: var(--green-forest-deep);
+  color: #102412;
 }
-.kp-special {
-  background: #3A3420;
-  border-color: var(--gold-harvest);
+
+.fp-mic-hole {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background: #0A0F0C;
+  margin: 14px auto 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.kp-special strong {
-  color: var(--gold-harvest);
-}
-.phone-kbd-hint {
+.fp-external-hint {
   margin: 12px 0 0;
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  color: var(--text-muted);
   text-align: center;
-}
-.phone-kbd-hint code {
-  background: rgba(255, 255, 255, 0.14);
-  color: #E7F9C8;
 }
 
 .ivr-side-column {
@@ -2563,10 +2677,13 @@ p {
   .bottom-card-wide {
     grid-template-columns: 1fr;
   }
+  .phone-column {
+    position: static;
+  }
   .phone-device {
     position: static;
-    max-width: 360px;
-    width: 100%;
+    width: 288px;
+    max-width: 100%;
     margin: 0 auto;
   }
 }
@@ -2628,10 +2745,10 @@ p {
     padding: 26px 0;
   }
   .phone-device {
-    padding: 16px 14px 18px;
+    padding: 18px 16px 16px;
   }
   .kp-btn {
-    min-height: 52px;
+    min-height: 44px;
   }
 }
 

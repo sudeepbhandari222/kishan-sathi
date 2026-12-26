@@ -28,3 +28,11 @@ browsers — no internet connection or OS Nepali voice pack is needed.
 To use your teammates' own natural recordings, simply replace any `.mp3` file
 above with a recording using the exact same filename (keeping `HAS_AUDIO_CLIPS = true`
 in `js/data.js`).
+
+## Dynamic Voice Parts (`assets/audio/parts/`)
+
+145 small Nepali voice part MP3s (`num_0`–`num_100`, `num_hundred`, `num_thousand`,
+`num_point`, 3 markets, 12 crops, 9 supplies, and 17 connecting phrases) live in
+`assets/audio/parts/`. `js/ivr.js` stitches them together back-to-back so **live
+market prices (e.g. Tomato NPR 65), fractional review totals (1.5 kg, NPR 50,
+NPR 75), and supply orders** are all spoken aloud accurately in Nepali, 100% offline.
