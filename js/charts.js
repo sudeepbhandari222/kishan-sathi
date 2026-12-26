@@ -34,16 +34,16 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssWidth, cssHeight);
 
-    // Palette tokens matching style.css
+    // Palette tokens matching refreshed fresh-green style.css
     var isFalling = seriesInfo.trend === 'down';
-    var lineColor = isFalling ? '#B91C1C' : '#166534';
-    var fillTop = isFalling ? 'rgba(185, 28, 28, 0.16)' : 'rgba(74, 140, 42, 0.22)';
-    var fillBottom = isFalling ? 'rgba(185, 28, 28, 0.01)' : 'rgba(74, 140, 42, 0.02)';
-    var gridColor = '#DFE7D9';
-    var labelColor = '#78350F'; // Soil brown axis labels
-    var textDark = '#202B23';
-    var avgBlue = '#2563EB'; // Sparing blue accent for 7-day average line
-    var goldRing = '#D1A24E'; // Harvest gold ring on latest point
+    var lineColor = isFalling ? '#DC2626' : '#46A423';
+    var fillTop = isFalling ? 'rgba(220, 38, 38, 0.16)' : 'rgba(92, 185, 41, 0.22)';
+    var fillBottom = isFalling ? 'rgba(220, 38, 38, 0.01)' : 'rgba(92, 185, 41, 0.02)';
+    var gridColor = '#DFEEC3';
+    var labelColor = '#4A6944';
+    var textDark = '#173B16';
+    var avgBlue = '#2563EB';
+    var accentRing = '#5BB928';
 
     var padLeft = cssWidth < 460 ? 44 : 56;
     var padRight = 24;
@@ -159,11 +159,11 @@
     points.forEach(function (p, idx) {
       var isLast = idx === points.length - 1;
 
-      // Outer harvest gold halo on latest point
+      // Outer fresh-green halo on latest point
       if (isLast) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(209, 162, 78, 0.28)';
+        ctx.fillStyle = 'rgba(91, 185, 40, 0.26)';
         ctx.fill();
       }
 
@@ -172,7 +172,7 @@
       ctx.arc(p.x, p.y, isLast ? 6 : 4.5, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
-      ctx.strokeStyle = isLast ? goldRing : lineColor;
+      ctx.strokeStyle = isLast ? accentRing : lineColor;
       ctx.lineWidth = isLast ? 3 : 2.5;
       ctx.stroke();
 

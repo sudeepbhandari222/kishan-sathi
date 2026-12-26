@@ -24,14 +24,12 @@
       <a href="./" class="brand" data-nav="home" aria-label="Kishan Sathi Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="11" fill="#166534"/>
-            <!-- Stylized bridge arch uniting farmer & market -->
-            <path d="M6 27.5C11.5 21.5 28.5 21.5 34 27.5" stroke="#D1A24E" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M9 30.5H31" stroke="#FAF8F0" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
-            <!-- Fresh terraced leaf rising above bridge -->
-            <path d="M20 22.5V12" stroke="#FAF8F0" stroke-width="2.1" stroke-linecap="round"/>
-            <path d="M20 14C20 9.5 25.5 7.5 28 8C27.5 13 24.5 16.5 20 16.5" fill="#4A8C2A"/>
-            <path d="M20 16.5C15.5 16.5 12.5 13 12 8C14.5 7.5 20 9.5 20 14" fill="#A3D179"/>
+            <rect width="40" height="40" rx="12" fill="#FFFFFF"/>
+            <rect x="3" y="3" width="34" height="34" rx="9" fill="#EFF9DA"/>
+            <path d="M9 27.5C13.5 22.5 26.5 22.5 31 27.5" stroke="#459D1A" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20 22.5V12" stroke="#194518" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M20 14C20 9.5 25.5 7.5 28 8C27.5 13 24.5 16.5 20 16.5" fill="#46A423"/>
+            <path d="M20 16.5C15.5 16.5 12.5 13 12 8C14.5 7.5 20 9.5 20 14" fill="#8CD457"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -61,6 +59,10 @@
           </button>
           <a href="auth" class="account-pill" id="nav-account-pill" data-nav="auth">
             <span class="account-dot" aria-hidden="true"></span>
+            <svg class="account-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
             <span id="nav-account-label">Sign In</span>
           </a>
         </div>
@@ -68,158 +70,209 @@
     </div>
   </header>
 
-  <!-- Subtle Prototype Notice Strip -->
-  <div class="demo-strip" role="note">
-    <div class="container demo-strip-inner">
-      <span><strong>Prototype Notice:</strong> Frontend-only demonstration using fictional data and browser <code>localStorage</code>. Short code <strong>55555</strong>, officer approvals, and market prices are simulated.</span>
-    </div>
-  </div>
-
   <!-- Main SPA Views -->
   <main id="main-content" class="site-main" tabindex="-1">
 
     <!-- ==================== HOME / LANDING VIEW ==================== -->
     <section id="view-home" class="app-view" data-view="home" aria-label="Home">
-      <!-- Editorial Hero -->
+      <!-- Vibrant Fresh-Green Hero Banner -->
       <div class="hero-band">
-        <img src="assets/images/hero-nepal-farm.jpg" alt="Terraced green vegetable farmland in Nepal during golden morning sunlight with a local farmer" class="hero-bg-img">
-        <div class="hero-overlay" aria-hidden="true"></div>
-        <div class="container hero-content">
-          <p class="eyebrow eyebrow-gold">Nepal Agricultural Inclusion Prototype</p>
-          <h1 class="hero-title">A thriving market for every farmer.</h1>
-          <p class="hero-subtitle">
-            Kishan Sathi (किसान साथी) connects verified local farmers to buyers, sample market prices, and agricultural supplies through an accessible website and a simulated Nepali keypad phone service — so farmers do not need a smartphone to participate.
-          </p>
-          <div class="hero-cta-row">
-            <a href="marketplace" class="btn btn-lg btn-gold" data-nav="marketplace">Explore Marketplace</a>
-            <a href="ivr" class="btn btn-lg btn-hero-outline" data-nav="ivr">Try Phone Simulator (55555)</a>
-          </div>
-          <p class="hero-note">
-            Demo short code <strong>55555</strong> is fictional and runs entirely in your browser — no real phone call or backend required.
-          </p>
-        </div>
-      </div>
+        <!-- Decorative botanical leaf sprigs framing hero edges -->
+        <svg class="hero-leaf hero-leaf-tl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <path d="M18 14C44 48 68 88 86 144" stroke="#2D7E14" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <path d="M36 40C72 28 102 40 116 64C84 68 54 60 36 40Z" fill="#7CD442" opacity="0.82"/>
+          <path d="M44 58C18 68 8 92 14 118C38 104 52 84 44 58Z" fill="#3B9C1D" opacity="0.88"/>
+          <path d="M62 84C98 76 128 88 142 114C108 118 78 106 62 84Z" fill="#90DF57" opacity="0.72"/>
+          <path d="M72 106C46 116 32 138 38 164C64 148 76 128 72 106Z" fill="#2F8316" opacity="0.78"/>
+        </svg>
+        <svg class="hero-leaf hero-leaf-tr" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <path d="M162 20C134 56 112 96 96 150" stroke="#2D7E14" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          <path d="M144 44C108 32 78 44 64 68C96 72 126 64 144 44Z" fill="#82DA48" opacity="0.78"/>
+          <path d="M134 68C160 78 172 104 166 130C140 116 126 94 134 68Z" fill="#38951B" opacity="0.85"/>
+          <path d="M116 96C80 86 52 98 38 124C72 128 100 116 116 96Z" fill="#9EE669" opacity="0.7"/>
+        </svg>
+        <svg class="hero-leaf hero-leaf-bl" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+          <path d="M-10 130C24 102 64 78 114 66" stroke="#287612" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M18 106C16 74 34 46 60 36C62 66 48 94 18 106Z" fill="#77CE3F" opacity="0.85"/>
+          <path d="M44 90C76 92 102 108 116 134C82 132 58 116 44 90Z" fill="#38951B" opacity="0.8"/>
+        </svg>
+        <svg class="hero-leaf hero-leaf-br" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+          <path d="M160 132C126 102 86 78 36 68" stroke="#287612" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M132 108C134 76 116 48 90 38C88 68 102 96 132 108Z" fill="#88DF4D" opacity="0.82"/>
+          <path d="M104 92C72 94 46 110 32 136C66 134 90 118 104 92Z" fill="#318A17" opacity="0.78"/>
+        </svg>
 
-      <!-- How It Works: Two Channels, One Store -->
-      <section class="section section-cream">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">How Kishan Sathi Works</p>
-            <h2 class="section-title">One marketplace. Two ways to access it.</h2>
-            <p class="section-lead">
-              A smartphone-only app excludes farmers who rely on basic keypad phones. Both channels below read and write the exact same browser storage in real time.
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow hero-eyebrow">Direct Farm-to-Market • किसान साथी</p>
+            <h1 class="hero-title">Fresh Farm Produce &amp; Direct Market</h1>
+            <p class="hero-subtitle">
+              Kishan Sathi connects verified local Nepali farmers directly to buyers, daily sample market rates, and farm supplies — through both this web marketplace and a simulated keypad phone service (<strong>55555</strong>).
+            </p>
+            <div class="hero-cta-row">
+              <a href="marketplace" class="btn btn-lg btn-white-pill" data-nav="marketplace">Explore Marketplace <span aria-hidden="true">→</span></a>
+              <a href="ivr" class="btn btn-lg btn-hero-glass" data-nav="ivr">Dial 55555 Simulator</a>
+            </div>
+            <p class="hero-note">
+              Frontend-only prototype using fictional data and browser <code>localStorage</code> — no backend or real telecom call required.
             </p>
           </div>
 
-          <div class="channel-grid">
-            <article class="channel-card">
-              <div class="channel-icon channel-icon-green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="14" rx="2"/>
-                  <path d="M8 21h8M12 18v3"/>
-                </svg>
-              </div>
-              <h3>Web Marketplace</h3>
-              <p>Buyers browse and filter produce listings, inspect 7-day sample price charts, and send demo inquiries. Verified farmers manage listings and supply requests.</p>
-              <a href="marketplace" class="text-link" data-nav="marketplace">Open Marketplace →</a>
-            </article>
+          <div class="hero-media">
+            <img src="assets/images/hero-produce.jpg" alt="Vibrant cluster of fresh Nepali vegetables including tomatoes, leafy greens, cauliflower, cabbage, potatoes, and peppers" class="hero-produce-img">
+          </div>
+        </div>
+      </div>
 
-            <article class="channel-card channel-card-accent">
-              <div class="channel-icon channel-icon-gold" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="6" y="2" width="12" height="20" rx="3"/>
-                  <path d="M10 6h4M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01M9 18h.01M12 18h.01M15 18h.01"/>
-                </svg>
-              </div>
-              <h3>Keypad Phone Simulator</h3>
-              <p>Dial fictional code <strong>55555</strong>, follow Nepali prompts, and enter fractional weights with <code>*</code> and <code>#</code> (e.g. <code>1*5#</code> for 1.5 kg).</p>
-              <a href="ivr" class="text-link" data-nav="ivr">Launch Phone Simulator →</a>
-            </article>
+      <!-- Floating 5-Card Category Strip -->
+      <section class="category-strip" aria-label="Quick categories">
+        <div class="container">
+          <div class="category-grid">
+            <button type="button" class="cat-card" data-filter-crop="potato">
+              <img src="assets/images/crop-potato.jpg" alt="Fresh hill potatoes" class="cat-thumb">
+              <span class="cat-label">Potato</span>
+              <span class="cat-ne">आलु</span>
+            </button>
 
-            <article class="channel-card">
-              <div class="channel-icon channel-icon-brown" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-              </div>
-              <h3>Shared Verified Store</h3>
-              <p>Every listing published on the keypad phone appears immediately on the website. A simulated local officer panel demonstrates farmer verification.</p>
-              <button type="button" class="text-link btn-as-link" data-nav-action="admin">Open Officer Demo →</button>
-            </article>
+            <button type="button" class="cat-card" data-filter-crop="tomato">
+              <span class="cat-badge-hot">Fresh</span>
+              <img src="assets/images/crop-tomato.jpg" alt="Ripe red tomatoes" class="cat-thumb">
+              <span class="cat-label">Tomato</span>
+              <span class="cat-ne">गोलभेँडा</span>
+            </button>
+
+            <button type="button" class="cat-card" data-filter-crop="onion">
+              <img src="assets/images/crop-onion.jpg" alt="Local red onions" class="cat-thumb">
+              <span class="cat-label">Onion</span>
+              <span class="cat-ne">प्याज</span>
+            </button>
+
+            <button type="button" class="cat-card" data-filter-crop="cauliflower">
+              <img src="assets/images/crop-cauliflower.jpg" alt="Crisp white cauliflower" class="cat-thumb">
+              <span class="cat-label">Cauliflower</span>
+              <span class="cat-ne">काउली</span>
+            </button>
+
+            <a href="supplies" class="cat-card" data-nav="supplies">
+              <img src="assets/images/supply-seeds.jpg" alt="Farm seeds and agricultural supplies" class="cat-thumb">
+              <span class="cat-label">Supplies</span>
+              <span class="cat-ne">मल र बीउ</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Sample Market Price Snapshot (live from Store) -->
-      <section class="section section-white">
+      <!-- Section 1: Deal of the Day & Featured Listings (4-col grid) -->
+      <section class="section section-deals">
         <div class="container">
-          <div class="section-head-row">
-            <div>
-              <p class="eyebrow">Sample Price Snapshot — Butwal (Demo)</p>
-              <h2 class="section-title">Today's illustrative crop rates</h2>
-              <p class="section-lead-compact">Fictional sample data pulled directly from the shared store — not an official market feed.</p>
-            </div>
-            <a href="prices" class="btn btn-accent-blue" data-nav="prices">View Full Price Trends</a>
-          </div>
-          <div id="home-price-snapshot" class="snapshot-grid"></div>
-        </div>
-      </section>
-
-      <!-- Featured Marketplace Listings (live from Store) -->
-      <section class="section section-cream">
-        <div class="container">
-          <div class="section-head-row">
-            <div>
-              <p class="eyebrow">Fresh From the Shared Store</p>
-              <h2 class="section-title">Featured local listings</h2>
-              <p class="section-lead-compact">Live records from this browser — publish via Web or Phone IVR <strong>55555</strong> and watch this update.</p>
-            </div>
-            <a href="marketplace" class="btn btn-primary" data-nav="marketplace">Browse All Listings</a>
-          </div>
           <div id="home-featured-listings" class="card-grid card-grid-4"></div>
         </div>
       </section>
 
-      <!-- Forest Green Keypad Showcase Band -->
-      <section class="section section-forest">
-        <div class="container phone-showcase-grid">
-          <div class="phone-showcase-copy">
-            <p class="eyebrow eyebrow-gold">Signature Inclusion Feature</p>
-            <h2 class="section-title title-light">No smartphone? Dial <span class="gold-text">55555</span> in the simulator.</h2>
-            <p class="text-light-muted">
-              A farmer using a basic feature phone hears Nepali voice-guided prompts and navigates with numeric keys. Our prototype even supports small, fractional harvests right from a physical-style keypad:
-            </p>
-            <ul class="showcase-list">
-              <li><span class="key-chip">1</span> Check live sample prices from the shared store</li>
-              <li><span class="key-chip">2</span> List produce — enter <code>1*5#</code> for <strong>1.5 kg</strong> and <code>50#</code> for <strong>NPR 50/kg</strong></li>
-              <li><span class="key-chip">3</span> Request demo seeds or fertilizers without leaving the call</li>
-            </ul>
-            <div class="showcase-cta">
-              <a href="ivr" class="btn btn-lg btn-gold" data-nav="ivr">Try the Phone Simulator</a>
-              <span class="sim-label-light">IVR simulator — not an operational phone number</span>
+      <!-- Section 2: Market Rates Showcase (4-col grid) -->
+      <section class="section section-rates">
+        <div class="container">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-title section-title-caps">MARKET RATES</h2>
+              <p class="section-lead-compact">Illustrative daily sample rates from Butwal Agro Market (Demo) — click any crop for the 7-day trend chart.</p>
             </div>
+            <a href="prices" class="btn btn-white-outline" data-nav="prices">View All Trends <span aria-hidden="true">→</span></a>
           </div>
+          <div id="home-price-snapshot" class="rate-grid-4"></div>
+          <div class="showcase-dots" aria-hidden="true">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </section>
 
-          <div class="phone-preview-wrap" aria-hidden="true">
-            <div class="mini-phone">
-              <div class="mini-phone-speaker"></div>
-              <div class="mini-phone-screen">
-                <div class="mini-screen-top">
-                  <span>KISHAN SATHI</span>
-                  <span>DEMO 55555</span>
-                </div>
-                <p class="mini-screen-ne">बिक्री विवरण जाँच गर्नुहोस्:</p>
-                <p class="mini-screen-main">Potato (आलु): <strong>1.5 kg</strong></p>
-                <p class="mini-screen-main">Rate: <strong>NPR 50/kg</strong></p>
-                <p class="mini-screen-total">Est. Total: NPR 75</p>
-                <p class="mini-screen-hint">Press 1 to Publish • 2 Cancel</p>
+      <!-- Section 3: 4-Tile Bento Strip -->
+      <section class="section section-bento-strip">
+        <div class="container">
+          <div class="bento-strip-grid">
+            <a href="ivr" class="bento-stat-tile" data-nav="ivr">
+              <span class="bento-stat-top">DIAL SIMULATOR</span>
+              <strong class="bento-stat-num">55555</strong>
+              <span class="bento-stat-sub">KEYPAD ACCESS</span>
+            </a>
+
+            <a href="marketplace" class="bento-info-tile" data-nav="marketplace">
+              <span class="bento-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 18v3"/>
+                </svg>
+              </span>
+              <h3>Web Marketplace</h3>
+              <p>Filter verified local produce, inspect seller details, and send demo buyer inquiries in real time.</p>
+            </a>
+
+            <a href="ivr" class="bento-info-tile" data-nav="ivr">
+              <span class="bento-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="3"/>
+                  <path d="M10 6h4M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01"/>
+                </svg>
+              </span>
+              <h3>Decimal Keypad (<code>1*5#</code>)</h3>
+              <p>Enter fractional harvest weights like <code>1*5#</code> for 1.5 kg using a basic feature-phone keypad.</p>
+            </a>
+
+            <button type="button" class="bento-info-tile bento-info-btn" data-nav-action="admin">
+              <span class="bento-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </span>
+              <h3>Officer Verification</h3>
+              <p>Approve or reject pending farmers in the simulated municipal panel — synced across Web &amp; IVR.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Asymmetric 2-Column Bottom Bento -->
+      <section class="section section-bottom-bento">
+        <div class="container">
+          <div class="bottom-bento-grid">
+            <div class="bottom-card bottom-card-ivr">
+              <div class="bottom-card-head">
+                <span class="bottom-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <h2>Keypad Ready 55555</h2>
               </div>
-              <div class="mini-keypad">
-                <span>1</span><span>2</span><span>3</span>
-                <span>4</span><span>5</span><span>6</span>
-                <span>7</span><span>8</span><span>9</span>
-                <span class="gold-key">*</span><span>0</span><span class="gold-key">#</span>
+              <p class="bottom-card-desc">
+                No smartphone required. Dial fictional short code <strong>55555</strong> to follow Nepali voice prompts right in your browser:
+              </p>
+              <p class="bottom-card-keys">
+                <span><strong>1</strong> Prices</span>
+                <span>•</span>
+                <span><strong>2</strong> Sell <code>1*5#</code></span>
+                <span>•</span>
+                <span><strong>3</strong> Supplies</span>
+              </p>
+              <div class="bottom-card-actions">
+                <a href="ivr" class="btn btn-primary btn-pill" data-nav="ivr">Try Phone Simulator</a>
+                <button type="button" class="text-link btn-as-link" data-nav-action="admin">Officer Demo →</button>
+              </div>
+            </div>
+
+            <div class="bottom-card bottom-card-wide">
+              <div class="bottom-wide-copy">
+                <h2>Farm Supplies &amp; Seeds</h2>
+                <p>
+                  Browse illustrative demo fertilizers, organic vermicompost, and local seed packets from fictional agro-cooperatives. Verified demo farmers can log local supply requests directly — offline prototype only, no real payment or delivery.
+                </p>
+                <a href="supplies" class="btn btn-white-outline" data-nav="supplies">Browse Supplies <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="bottom-wide-media">
+                <img src="assets/images/basket-promo.jpg" alt="Colorful assortment of fresh farm vegetables, greens, peppers, onions, and citrus on a pale mint background" class="basket-promo-img">
               </div>
             </div>
           </div>
@@ -842,6 +895,13 @@
   <!-- Toast Notification Region -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Subtle Prototype Notice Strip (above footer so green header & hero sit flush) -->
+  <div class="demo-strip" role="note">
+    <div class="container demo-strip-inner">
+      <span><strong>Prototype Notice:</strong> Frontend-only demonstration using fictional data and browser <code>localStorage</code>. Short code <strong>55555</strong>, officer approvals, and market prices are simulated.</span>
+    </div>
+  </div>
+
   <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -849,11 +909,11 @@
         <div class="brand brand-footer">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="40" height="40" rx="11" fill="#166534"/>
-              <path d="M6 27.5C11.5 21.5 28.5 21.5 34 27.5" stroke="#D1A24E" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M20 22.5V12" stroke="#FAF8F0" stroke-width="2.1" stroke-linecap="round"/>
-              <path d="M20 14C20 9.5 25.5 7.5 28 8C27.5 13 24.5 16.5 20 16.5" fill="#4A8C2A"/>
-              <path d="M20 16.5C15.5 16.5 12.5 13 12 8C14.5 7.5 20 9.5 20 14" fill="#A3D179"/>
+              <rect width="40" height="40" rx="11" fill="#56B426"/>
+              <path d="M9 27.5C13.5 22.5 26.5 22.5 31 27.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M20 22.5V12" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M20 14C20 9.5 25.5 7.5 28 8C27.5 13 24.5 16.5 20 16.5" fill="#D5F3AE"/>
+              <path d="M20 16.5C15.5 16.5 12.5 13 12 8C14.5 7.5 20 9.5 20 14" fill="#FFFFFF"/>
             </svg>
           </span>
           <span class="brand-text">

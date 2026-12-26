@@ -267,11 +267,11 @@
             '<span><strong>Listed:</strong> ' + esc(Store.formatDateTime(listing.createdAt)) + '</span>' +
           '</div>' +
           (listing.note ? '<p class="item-note">' + esc(listing.note) + '</p>' : '<p class="item-note"></p>') +
-          '<div class="item-footer">' +
-            '<span class="item-total-label">Est. Asking Value<strong>' + esc(Store.formatNpr(total)) + '</strong></span>' +
+          '<div class="item-footer item-footer-split">' +
+            '<span class="item-total-pill">' + esc(Store.formatNpr(total)) + '</span>' +
             (showInquiryBtn
-              ? '<button type="button" class="btn btn-sm btn-accent-blue" data-inquiry-id="' + esc(listing.id) + '">Inquire</button>'
-              : '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-accent-blue" data-nav="marketplace">Details</a>') +
+              ? '<button type="button" class="btn btn-sm btn-primary btn-pill-cta" data-inquiry-id="' + esc(listing.id) + '">Inquire</button>'
+              : '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-primary btn-pill-cta" data-nav="marketplace">Details</a>') +
           '</div>' +
         '</div>' +
       '</article>'
@@ -280,37 +280,51 @@
 
   // ---------- HOME VIEW ----------
   function renderHome() {
-    var snapEl = document.getElementById('home-price-snapshot');
-    if (snapEl) {
-      var featuredCrops = ['potato', 'tomato', 'onion'];
-      snapEl.innerHTML = featuredCrops.map(function (cropId) {
-        var info = Store.getLatestPrice('butwal', cropId);
-        return (
-          '<button type="button" class="price-card" data-jump-crop="' + esc(cropId) + '">' +
-            '<img class="price-card-thumb" src="' + esc(info.crop.image) + '" alt="' + esc(info.crop.nameEn) + '">' +
-            '<div class="price-card-body">' +
-              '<div class="price-card-name">' + esc(info.crop.nameEn) + ' <span class="price-card-ne">' + esc(info.crop.nameNe) + '</span></div>' +
-              '<div class="price-card-rate">' + esc(Store.formatNpr(info.latestPrice)) + ' <small>/ kg</small></div>' +
-              trendBadgeHtml(info) +
-            '</div>' +
-          '</button>'
-        );
-      }).join('');
-    }
-
     var featEl = document.getElementById('home-featured-listings');
     if (featEl) {
       var active = Store.getState().listings
         .filter(function (l) { return l.status === 'active'; })
         .slice()
         .sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); })
-        .slice(0, 4);
+        .slice(0, 3);
+
+      var dealCard =
+        '<article class="deal-highlight-card">' +
+          '<h2 class="deal-title">Deal of the Day</h2>' +
+          '<div class="deal-media">' +
+            '<img src="assets/images/crop-tomato.jpg" alt="Fresh local harvest produce" loading="lazy">' +
+          '</div>' +
+          '<p class="deal-eyebrow">Fresh Harvest Today</p>' +
+          '<p class="deal-copy">Live records straight from this browser — publish via Web or Phone IVR <strong>55555</strong> and see fresh listings appear here immediately.</p>' +
+          '<a href="' + esc(getViewUrl('marketplace')) + '" class="btn btn-sm btn-deal-cta" data-nav="marketplace">Browse All Listings →</a>' +
+        '</article>';
 
       if (active.length === 0) {
-        featEl.innerHTML = '<div class="empty-state"><h3>No active listings yet</h3><p>Publish a listing via Web or Phone IVR 55555.</p></div>';
+        featEl.innerHTML = dealCard +
+          '<div class="empty-state" style="grid-column: span 3;"><h3>No active listings yet</h3><p>Publish a listing via Web or Phone IVR 55555.</p></div>';
       } else {
-        featEl.innerHTML = active.map(function (l) { return renderListingCard(l, false); }).join('');
+        featEl.innerHTML = dealCard + active.map(function (l) { return renderListingCard(l, true); }).join('');
       }
+    }
+
+    var snapEl = document.getElementById('home-price-snapshot');
+    if (snapEl) {
+      var featuredCrops = ['potato', 'tomato', 'onion', 'cauliflower'];
+      snapEl.innerHTML = featuredCrops.map(function (cropId) {
+        var info = Store.getLatestPrice('butwal', cropId);
+        return (
+          '<button type="button" class="rate-card" data-jump-crop="' + esc(cropId) + '">' +
+            '<div class="rate-card-media">' +
+              '<img src="' + esc(info.crop.image) + '" alt="' + esc(info.crop.nameEn) + '" loading="lazy">' +
+            '</div>' +
+            '<div class="rate-card-name">' + esc(info.crop.nameEn) + '</div>' +
+            '<div class="rate-card-ne">' + esc(info.crop.nameNe) + '</div>' +
+            '<div class="rate-card-price">' + esc(Store.formatNpr(info.latestPrice)) + ' <small>/ kg</small></div>' +
+            '<div class="rate-card-trend">' + trendBadgeHtml(info) + '</div>' +
+            '<span class="rate-card-btn">View Chart</span>' +
+          '</button>'
+        );
+      }).join('');
     }
   }
 
@@ -1006,6 +1020,17 @@
       if (navEl) {
         e.preventDefault();
         navigateTo(navEl.getAttribute('data-nav'));
+        return;
+      }
+
+      var filterCropEl = e.target.closest('[data-filter-crop]');
+      if (filterCropEl) {
+        e.preventDefault();
+        var targetCrop = filterCropEl.getAttribute('data-filter-crop');
+        populateMarketplaceSelects();
+        var fc = document.getElementById('filter-crop');
+        if (fc) fc.value = targetCrop;
+        navigateTo('marketplace');
         return;
       }
 
